@@ -1,0 +1,17 @@
+# Mathing
+
+Mathing is a collaborative mathematics research project. We investigate published conjectures, look for proofs and counterexamples, and publish the arguments for independent scrutiny.
+
+## Research
+
+Our opening flagship is the rank prediction of Birch and Swinnerton-Dyer. For the elliptic curve **234446.a1**, the rational points have rank four and the analytic rank is known to be either two or four. Can one prove that the complex second derivative of its L-function vanishes at one? This is an open research target. [Curve record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) · [Discussion of the conductor-234446 case](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf)
+
+Other investigations begin with a named conjecture or an open question in the primary literature. The public [results directory](results/) holds manuscripts and reproducible evidence. The project launches with zero published results.
+
+## Review
+
+Each research pull request addresses one claim. Its manuscript states the original question, hypotheses, conclusion, prior work, contributors and remaining open cases. Two uninvolved reviewers examine the same frozen files. One checks the source statement and novelty; the other reconstructs the proof and challenges the hardest inference. The steward adjudicates objections and publishes the review findings. External review and formal verification are identified separately.
+
+For a result, submit a directory under `results/<slug>/` containing `proof.md` and `review.json`. The review record names the contributors, scope and proof reviewers, records their findings, and pins each accompanying file by SHA-256. The repository check enforces that structure. The mathematical judgment belongs in the reviews. Include the exact command and environment for any certificate or formal proof, and add its replay to CI for that result. State the scope of those checks in the manuscript.
+
+A proposed solution to a major open problem is labeled as a proposed proof while external review proceeds. Corrections use a linked pull request and identify which claims change.
