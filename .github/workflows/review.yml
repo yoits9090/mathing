@@ -8,3 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_results.py
+      - name: Replay the ternary coding certificate
+        working-directory: results/h6-letter-codings
+        run: |
+          python3 verify_h6_coding_certificate.py
+          python3 h6_coding_search.py
+          git diff --exit-code -- h6_coding_certificate.tsv

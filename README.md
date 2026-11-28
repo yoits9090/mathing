@@ -6,7 +6,11 @@ Mathing is a collaborative mathematics research project. We investigate publishe
 
 Our opening flagship is the rank prediction of Birch and Swinnerton-Dyer. For the elliptic curve **234446.a1**, the rational points have rank four and the analytic rank is known to be either two or four. Can one prove that the complex second derivative of its L-function vanishes at one? This is an open research target. [Curve record](https://www.lmfdb.org/EllipticCurve/Q/234446/a/1) · [Discussion of the conductor-234446 case](https://people.mpim-bonn.mpg.de/zagier/files/preprints/BSD_Dichotomy.pdf)
 
-Other investigations begin with a named conjecture or an open question in the primary literature. The public [results directory](results/) holds manuscripts and reproducible evidence. The project launches with zero published results.
+Other investigations begin with a named conjecture or an open question in the primary literature. The public [results directory](results/) holds manuscripts and reproducible evidence.
+
+## Results
+
+- [Ternary letter codings of the Rao–Rosenfeld fixed point](results/h6-letter-codings/proof.md). All 729 codings produce an abelian square of half-length 2 through 5 in a specific 729-letter prefix. Includes a witness for each coding and a replayable certificate.
 
 ## Review
 

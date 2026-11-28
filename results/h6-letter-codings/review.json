@@ -1,0 +1,24 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 14"
+  ],
+  "files": {
+    "h6_coding_certificate.tsv": "41968ab6ac62c7f14740159d093fe155eb59c08a5545a2db515c230d48d293d9",
+    "h6_coding_search.py": "ca25993afaac1ed9c23d8f207d42fb90ef893d43ecb0d2b6d7bf2e9a5320ee2b",
+    "proof.md": "314548335aee3131a95dd6ca4cce1a124dbc33a21654e7b9743ab4d774e803f7",
+    "verify_h6_coding_certificate.py": "56835c49a18bc376b5e8481ada25837eb8d3b84801afd06bdca095861c2c03f2"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 03",
+      "verdict": "accept",
+      "findings": "Verified the source substitution, all 729 witnesses, the finite scope, and the distinction from the published longer-image construction. Global priority is unestablished."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 19",
+      "verdict": "accept",
+      "findings": "Independently regenerated the 729-letter prefix, enumerated its 74 length-ten factors, and checked every coding and witness. Replayed the publication checker and confirmed the regenerated table against the reviewed bytes."
+    }
+  }
+}
