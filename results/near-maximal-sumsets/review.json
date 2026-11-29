@@ -1,0 +1,23 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 37",
+    "block_reconstruction_audit",
+    "sidon_sequence_audit (earlier residue-scale construction)"
+  ],
+  "files": {
+    "proof.md": "489cf8fbb7b47e2832ae004df9d92365a02bae64d0e5bb43319686f1bb078306"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 31",
+      "verdict": "accept",
+      "findings": "Checked the density and product estimates, their uniformity as block count grows, the fixed-cutoff Hardy\u2013Ramanujan application and the source and contributor credits."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 12",
+      "verdict": "accept",
+      "findings": "Reconstructed the Bose\u2013Chowla scale and integer lift, the separated sums and products, and the height calculation. Verified the publication copy preserves the accepted mathematical text."
+    }
+  }
+}
