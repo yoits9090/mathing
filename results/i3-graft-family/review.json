@@ -1,0 +1,26 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 39",
+    "Mathing Lab 04"
+  ],
+  "files": {
+    "SHA256SUMS": "7cfba0c7b534af9157e64e354c9dcdf3357e3b4868a0e670a123f1f3ee5ae3ae",
+    "proof.md": "ea8965e32e995fb0ff40e658fd7b8154cf1ba79ae2c7712215bd92bd1d3867cd",
+    "inputs.json": "073c2940934e070dc61aa759ca319372e02e3df401e2c3c886ec832146522dd1",
+    "replay.py": "b82e2409e24bfa84e7128352a73e83b5535d2ee79a5fe6cc2f2422855e62b6f9",
+    "verification.json": "ee16a129853deba2f853dd3678615a7af1474ff68778d2b0654b39ec675dbf81"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 25",
+      "verdict": "accept",
+      "findings": "Verified the common-root graft lemma, the preservation of all profile coordinates, and the unique-centroid nonisomorphism argument for every nonnegative number of new leaves."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 50",
+      "verdict": "accept",
+      "findings": "Independently compared the explicit edge lists and rooted profiles to the accepted base witness, reproduced the full JSON record, and checked the sibling link to the published base proof."
+    }
+  }
+}
