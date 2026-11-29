@@ -18,6 +18,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 - [A spectral bound for blow-ups of the five-rim wheel](results/near-equal-wheel/proof.md). The Elphick–Linz–Wocjan inequality holds strictly when all five rim sizes are within 0.25% of a common size. The hub can have any positive size.
 - [Ternary letter codings of the Rao–Rosenfeld fixed point](results/h6-letter-codings/proof.md). All 729 codings produce an abelian square of half-length 2 through 5 in a specific 729-letter prefix. Includes a witness for each coding and a replayable certificate.
 - [Two 23-vertex trees with the same mixed profile](results/i3-order23/proof.md). Their connected-subtree counts agree at every size, as do all cuts into at most three components. A four-component cut distinguishes their chromatic symmetric functions.
+- [Mixed-profile tree collisions at every order from 23 onward](results/i3-graft-family/proof.md). Attaching leaves at the centroids preserves equality of the two profiles and preserves nonisomorphism.
 
 ## Review
 

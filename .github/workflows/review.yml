@@ -32,3 +32,10 @@ jobs:
         run: |
           python3 verify_i3_collision.py > "$RUNNER_TEMP/i3-order23.json"
           cmp verification.json "$RUNNER_TEMP/i3-order23.json"
+      - name: Replay the tree graft-family inputs
+        working-directory: results/i3-graft-family
+        run: |
+          test -f ../i3-order23/proof.md
+          sha256sum -c SHA256SUMS
+          python3 replay.py > "$RUNNER_TEMP/i3-graft.json"
+          cmp verification.json "$RUNNER_TEMP/i3-graft.json"
