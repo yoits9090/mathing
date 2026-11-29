@@ -25,11 +25,27 @@ jobs:
           python3 verify_h6_coding_certificate.py
           python3 h6_coding_search.py
           git diff --exit-code -- h6_coding_certificate.tsv
+      - name: Replay the binary Walsh cylinder certificate
+        working-directory: results/binary-walsh-cylinder-minimum
+        run: |
+          python3 check.py > "$RUNNER_TEMP/walsh-cylinder-check.txt"
+          cmp CHECKED.txt "$RUNNER_TEMP/walsh-cylinder-check.txt"
       - name: Replay the two primitive partition divisors
         working-directory: results/partition-primitive-witnesses
         run: |
           python3 replay_primitive_replacements.py > "$RUNNER_TEMP/partition-replay.json"
           cmp replay_output.json "$RUNNER_TEMP/partition-replay.json"
+      - name: Replay exact-five h6 exhaustive evidence
+        working-directory: results/h6-exact-five-codings
+        env:
+          REPLAY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$REPLAY_BASE" ] && git fetch --quiet --no-tags --depth=1 origin "$REPLAY_BASE"; then
+            if git -C "$GITHUB_WORKSPACE" diff --quiet "$REPLAY_BASE" HEAD -- results/h6-exact-five-codings; then
+              exit 0
+            fi
+          fi
+          bash replay_combined.sh
       - name: Replay the short-image coding certificate
         working-directory: results/h6-small-images
         run: bash replay.sh

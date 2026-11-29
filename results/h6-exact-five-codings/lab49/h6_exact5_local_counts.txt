@@ -1,0 +1,7 @@
+profile=bcdef short=a long_edges=8 total=172186884 K3_local=115584228 left=56602656
+profile=acdef short=b long_edges=8 total=172186884 K3_local=115584228 left=56602656
+profile=abdef short=c long_edges=8 total=172186884 K3_local=115584228 left=56602656
+profile=abcef short=d long_edges=8 total=172186884 K3_local=115584228 left=56602656
+profile=abcdf short=e long_edges=8 total=172186884 K3_local=115584228 left=56602656
+profile=abcde short=f long_edges=8 total=172186884 K3_local=115584228 left=56602656
+total_maps=1033121304 K3_local=693505368 left=339615936
