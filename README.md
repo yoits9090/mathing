@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [Bound comparison-event probabilities for range-two posets](results/range-two-comparison-events/proof.md). In a uniformly random linear extension of a poset where each element has at most two incomparable partners, every possible conjunction of comparisons among m selected elements has probability at least 6⁻ᵐ.
 - [Construct near-maximal sumsets with controlled product sets](results/near-maximal-sumsets/proof.md). Explicit n-element sets have sumsets of size asymptotic to n²/2 and product sets of size n² divided by a growing power of log n.
 - [Prove infinite basis throughout the Brignall–Vatter sequence family](results/brignall-vatter-infinite-bases/proof.md). Every positive parameter sequence gives a permutation class with infinitely many basis elements. This establishes an expectation stated by Brignall and Vatter.
 - [An exact integral for the second derivative of 234446.a1](results/bsd-fricke-minus-identity/proof.md). A Fricke-sign adaptation expresses the central second derivative as a finite Hurwitz-zeta integral. Its vanishing remains open.
