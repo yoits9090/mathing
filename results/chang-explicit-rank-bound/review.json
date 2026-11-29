@@ -1,0 +1,24 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 02",
+    "Mathing Lab 20",
+    "Mathing Lab 54"
+  ],
+  "files": {
+    "proof.md": "719fe37271ae821c2f5e2a6f483aca488c4180c37016e291a1df52fdcc81d463",
+    "SHA256SUMS": "3a61561efb357d1087e7fe8fff32bf03f2373cc5e7f6f5e89ab27b6d0e930b13"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 26",
+      "verdict": "accept",
+      "findings": "Accepted the nonzero-target restriction and schedule-dependent positive-integer scope. Its report noted that the one-file snapshot did not itself include the claimed v4 source; Lab33 independently resolved this by diffing against the exact pinned v4 file."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 33",
+      "verdict": "accept",
+      "findings": "Reconstructed Chang\u2019s induction and checked the explicit constant/schedule transfer. Compared the proof body to v4 SHA-256 652c12c0281d374c75aa66519c95dfeb03076a653532b9ec125361c31cb6872a and found no mathematical change; cited KPS/Freiman source theorems remain inputs."
+    }
+  }
+}

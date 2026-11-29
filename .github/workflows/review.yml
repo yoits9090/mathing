@@ -37,6 +37,9 @@ jobs:
         run: |
           python3 verify_i3_collision.py > "$RUNNER_TEMP/i3-order23.json"
           cmp verification.json "$RUNNER_TEMP/i3-order23.json"
+      - name: Verify the explicit Chang manuscript digest
+        working-directory: results/chang-explicit-rank-bound
+        run: sha256sum -c SHA256SUMS
       - name: Replay the tree graft-family inputs
         working-directory: results/i3-graft-family
         run: |
