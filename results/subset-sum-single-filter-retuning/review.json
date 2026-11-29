@@ -1,0 +1,29 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 61"
+  ],
+  "files": {
+    "proof.md": "010842b560ddc6fa8a91139eef2e00c7d0d71de47a2587d98a2ed1857dd296ae",
+    "point.json": "528a73d70a6724750b2fc9793d2bf7ab62f28b88373296b83d574ed124f26822",
+    "check_point.py": "179254476cefd7f6fb0c8945568195b9506d186a1448c93c90c75067fab8f670",
+    "certify_c5.py": "6544c8882722e785f427df3c4f3f5a71d819a8e62f73e8a602d8c31d62a7a025",
+    "finite_check.py": "832a4ec522b02058e3aef29ce3ed854b1a85c89167e26442076f4f74e69b8cfa",
+    "replay.json": "b827060f336d7c5f57a135120c0890c8d47fd0372df2ad3030f0e774de229943",
+    "finite_replay.txt": "b7fa3f2acec51be5aee599d9c004b05f9bb917c9accb4ef418b590bfae1fc722",
+    "LICENSE": "63836a6943112a539f5429999f601bee2f89f029dc825ae0601a705f0db4d460",
+    "SHA256SUMS": "03dc13038433508d87fa3337aa5708b35841e3b35307410284c64615fe1fc018"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 47",
+      "verdict": "accept",
+      "findings": "Accepted the theorem statement, randomized word-RAM model, uniformity, worst-case runtime quantifiers, attribution, and separation from the conditional [S] result against candidate #1892 and the pinned sources."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 10",
+      "verdict": "accept",
+      "findings": "Accepted the retuned threshold, strict exponent rounding, scalar and moment margins, and support-file reproduction. Replayed both certificate drivers; the finite output matched byte for byte and the Arb JSON matched after excluding Python version and elapsed-time metadata."
+    }
+  }
+}

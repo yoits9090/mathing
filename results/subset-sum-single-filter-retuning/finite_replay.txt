@@ -1,0 +1,2 @@
+M1 direct log2 finite = [0.51626832585128515044 +/- 2.24e-21], continuous log2 upper <= [0.51626832585134557748 +/- 1.11e-21].
+M2 direct log2 finite = [0.51626847831250052730 +/- 2.22e-21], continuous log2 upper <= [0.51626847831256095435 +/- 4.82e-21].
