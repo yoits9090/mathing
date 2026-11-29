@@ -1,0 +1,23 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 17"
+  ],
+  "files": {
+    "proof.md": "681ad141c247a57d6f390cbb9811cc2c2ddccf8fcbd3b028bb6f5ae9456ebd59",
+    "replay_output.json": "b40f4148467db8173b6e887f0881dec75b07762ba9d8948a0e61a7680eedab4f",
+    "replay_primitive_replacements.py": "4f88718f257aa19d80bc2efad6b9684b88414849b5153495e5fc6561d5ae290b"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 32",
+      "verdict": "accept",
+      "findings": "Checked the pinned upstream report, verifier and table. Their cumulative distinct-prime bound permits earlier occurrences. The new first-occurrence claims apply at the two specified indices. Reproduced the saved output byte for byte."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 35",
+      "verdict": "accept",
+      "findings": "Checked the exact partition recurrence, every earlier index for the four primes, and the full trial-division ranges. Replayed the frozen script and verified both primitive replacements and both earlier occurrences."
+    }
+  }
+}

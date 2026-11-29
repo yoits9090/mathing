@@ -14,3 +14,8 @@ jobs:
           python3 verify_h6_coding_certificate.py
           python3 h6_coding_search.py
           git diff --exit-code -- h6_coding_certificate.tsv
+      - name: Replay the two primitive partition divisors
+        working-directory: results/partition-primitive-witnesses
+        run: |
+          python3 replay_primitive_replacements.py > "$RUNNER_TEMP/partition-replay.json"
+          cmp replay_output.json "$RUNNER_TEMP/partition-replay.json"
