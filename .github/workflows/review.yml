@@ -8,6 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_results.py
+      - name: Replay the q6 additive type-B certificate
+        working-directory: results/q6-additive-type-b-obstruction
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 verify_q6_pair_triangle_additive_certificate.py certificate.json > "$RUNNER_TEMP/q6-additive-type-b.json"
+          cmp expected_replay.json "$RUNNER_TEMP/q6-additive-type-b.json"
       - name: Replay the central cube-section count
         working-directory: results/central-section-cube
         run: |

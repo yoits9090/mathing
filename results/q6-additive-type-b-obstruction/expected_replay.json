@@ -1,0 +1,1 @@
+{"bases": 6, "independent_equations": 6004, "nonzero_witness_weight_nullity": 0, "parameter_nullity": 16, "proper_crossing_centers_by_base": {"0": 1005, "1": 953, "2": 1074, "3": 970, "4": 989, "5": 924}, "rank_mod3": 6004, "variables": 6020, "verified": true, "zero_weight_gauge_dimension": 16}
