@@ -1,0 +1,62 @@
+{
+  "partition_recurrence": "Euler generalized-pentagonal recurrence",
+  "computed_through": 10057,
+  "all_arithmetic": "exact integers",
+  "first_occurrence_scan_steps": 40126,
+  "rows": [
+    {
+      "target_index": 10006,
+      "published_selected_prime": {
+        "prime": 27701,
+        "first_occurrence": 2707,
+        "target_index": 10006,
+        "p_target_remainder": 0,
+        "p_target_quotient": "1409208920769331469048478411655357961372869218806631572093421851771598315769598474875966750391247993809",
+        "trial_division": {
+          "prime": true,
+          "sqrt_bound": 166,
+          "divisors_checked": 165
+        }
+      },
+      "primitive_replacement_prime": {
+        "prime": 96959,
+        "first_occurrence": 10006,
+        "target_index": 10006,
+        "p_target_remainder": 0,
+        "p_target_quotient": "402608280966503893646921899785116089150979797957512981554676499509329148868425286487475685110077049851",
+        "trial_division": {
+          "prime": true,
+          "sqrt_bound": 311,
+          "divisors_checked": 310
+        }
+      }
+    },
+    {
+      "target_index": 10057,
+      "published_selected_prime": {
+        "prime": 4271,
+        "first_occurrence": 1396,
+        "target_index": 10057,
+        "p_target_remainder": 0,
+        "p_target_quotient": "17472871038920833230395497691575425739856746275000864756437008769440841029581511054738741742544028257113",
+        "trial_division": {
+          "prime": true,
+          "sqrt_bound": 65,
+          "divisors_checked": 64
+        }
+      },
+      "primitive_replacement_prime": {
+        "prime": 5229317146253,
+        "first_occurrence": 10057,
+        "target_index": 10057,
+        "p_target_remainder": 0,
+        "p_target_quotient": "14270817798974696537534993181062323363647716219337870155494673702649756938374118877619994690291",
+        "trial_division": {
+          "prime": true,
+          "sqrt_bound": 2286770,
+          "divisors_checked": 2286769
+        }
+      }
+    }
+  ]
+}
