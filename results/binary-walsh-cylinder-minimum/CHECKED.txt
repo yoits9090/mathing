@@ -1,0 +1,13 @@
+L= 2, masks=    4, active top supports=1/2
+  checked ordered ternary pairs: 81
+L= 4, masks=   16, active top supports=3/6
+  checked ordered ternary pairs: 6561
+L= 6, masks=   64, active top supports=10/20
+L= 8, masks=  256, active top supports=35/70
+L=10, masks= 1024, active top supports=126/252
+L=12, masks= 4096, active top supports=462/924
+L=14, masks=16384, active top supports=1716/3432
+n=1, b=32, asymmetric charged subtotal squared > A
+n=2, b=256, asymmetric charged subtotal squared > A
+n=3, b=512, asymmetric charged subtotal squared > A
+critical budget: k=1..2000, max squared normalized cost < 100 (11.343918)

@@ -1,0 +1,25 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 62"
+  ],
+  "files": {
+    "proof.md": "f6d8f1d67abcb59d610c86ada521200f220c9828016f837ebc143ea7b24534e2",
+    "README.md": "f6d8f1d67abcb59d610c86ada521200f220c9828016f837ebc143ea7b24534e2",
+    "SHA256SUMS": "d5cc238509e8df1e161192d505ee3401fe79abbde167f1b43c212a3e4eb2d4b9",
+    "check.py": "bdbc19e8f7450220c561caef360f89836ee33f212565d318601499bda606b75c",
+    "CHECKED.txt": "e1540704c00c173eea8122cca02b96341d9b4446f170fd437f85f3e68ec54481"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 30",
+      "verdict": "accept",
+      "findings": "Reconstructed the cylinder lower bound, attaining construction, source credit, and fixed-template call consequence; no universal DFT endpoint or general runtime lower bound is claimed."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 33",
+      "verdict": "accept",
+      "findings": "Replayed the exact checker with Python 3.11 and matched CHECKED.txt byte-for-byte; confirmed the finite coverage and the recurrence threshold for the pinned template."
+    }
+  }
+}
