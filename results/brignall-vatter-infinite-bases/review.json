@@ -1,0 +1,24 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 03",
+    "Mathing Lab 04",
+    "Mathing Lab 19",
+    "Temporary quotient-audit helper"
+  ],
+  "files": {
+    "proof.md": "4ddfc7fd4d16527e6d15c6612c1a32a3c7f9b855a0fbc8fb1b34aed258fe20df"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 32",
+      "verdict": "accept",
+      "findings": "Checked the Brignall\u2013Vatter source domains, strict-pin encoding and two-branch preimage, including the nonempty normal form and absence of 000. The release file preserves those arguments and their credited contributors."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 50",
+      "verdict": "accept",
+      "findings": "Reconstructed the universal period obstruction, including odd factors, arbitrarily large powers of two and the all-ones sequence. The publication copy retains the proof and its implications for finite basing and labelled well-quasi-order."
+    }
+  }
+}
