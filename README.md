@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [An exact integral for the second derivative of 234446.a1](results/bsd-fricke-minus-identity/proof.md). A Fricke-sign adaptation expresses the central second derivative as a finite Hurwitz-zeta integral. Its vanishing remains open.
 - [Short ternary images of the Rao–Rosenfeld fixed point](results/h6-small-images/proof.md). All 270,044,928 codings with image lengths one through three and at most two length-three images contain an abelian square. Every recorded witness has half-length two through six.
 - [Two primitive prime divisors of partition numbers](results/partition-primitive-witnesses/proof.md). An exact replay shows that 96,959 first divides a partition number at index 10,006 and 5,229,317,146,253 at index 10,057.
 - [A spectral bound for blow-ups of the five-rim wheel](results/near-equal-wheel/proof.md). The Elphick–Linz–Wocjan inequality holds strictly when all five rim sizes are within 0.25% of a common size. The hub can have any positive size.
