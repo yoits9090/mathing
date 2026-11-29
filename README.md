@@ -11,6 +11,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 ## Results
 
 - [An optimal shared cache for a ternary type class](results/ternary-shared-cache/proof.md). An exact rule minimizes the worst-query cost when all queries with fixed digit counts share one cache.
+- [An exact cylinder minimum for binary Walsh routing](results/binary-walsh-cylinder-minimum/proof.md). The minimum is one half of binom(2t,t) q^t in the stated sparse family; the induced barrier is limited to the pinned verifier template.
 - [Small abelian squares in 680,244,480 ternary codings](results/h6-exact-three-codings/evidence/proof.md). An exhaustive replay finds a witness of half-length two through six in each coding with exactly three length-three images and the remaining images of length one or two.
 - [A numerical enclosure for the second derivative of 234446.a1](results/bsd-second-derivative-enclosure/proof.md). The replay bounds each coordinate in absolute value by 6.81 × 10⁻⁴¹. The interval contains zero, leaving exact vanishing open.
 - [Bound comparison-event probabilities for range-two posets](results/range-two-comparison-events/proof.md). In a uniformly random linear extension of a poset where each element has at most two incomparable partners, every possible conjunction of comparisons among m selected elements has probability at least 6⁻ᵐ.
