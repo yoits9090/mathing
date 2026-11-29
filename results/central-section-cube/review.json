@@ -1,0 +1,25 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 16"
+  ],
+  "files": {
+    "README.md": "2aeb89dc3aab74828970b968c5a5bf4d6bcfb3559b44a5257d45b7a510bb155a",
+    "THIRD_PARTY_NOTICES.md": "f454b53efcaacd6777755811e9d8124edbda51eb8c30965f8b9d4eac625292d7",
+    "aggregate_c6_central_sections.py": "11c9100c0f5c2a62b418013e4d58ba0dbea4231979e68878637275184e598b7e",
+    "proof.md": "14d83b5e27f4fc5e90d5f5123c7cdf3d47095728ca525691f5b29ce40921e20d",
+    "data/c6-central-fvectors.txt": "dd6b4d48cae8127a9a9a5ced6a83a7d351e443d84403cda336bb48bcd7030708"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 30",
+      "verdict": "accept",
+      "findings": "Reconstructed the corollary from the exact-vertex theorem and cross-polytope case, checked the face conventions and third-party classification attribution. Release depends on the linked main proof being publicly available."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 34",
+      "verdict": "accept",
+      "findings": "Independently verified the manifest, decoded the pinned data and replayed the aggregator. Of 133 types, 132 have 12 facets; exactly one attains 243 faces. Checked the relative proof dependency."
+    }
+  }
+}

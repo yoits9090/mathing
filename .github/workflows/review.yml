@@ -8,6 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_results.py
+      - name: Replay the central cube-section count
+        working-directory: results/central-section-cube
+        run: |
+          test -f ../kalai-one-extra-pair/proof.md
+          python3 aggregate_c6_central_sections.py
       - name: Replay the ternary coding certificate
         working-directory: results/h6-letter-codings
         run: |
