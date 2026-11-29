@@ -1,0 +1,21 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 43"
+  ],
+  "files": {
+    "proof.md": "fe307eef27dde448d9ef41dfe54d41d1f58a95472777eb635ce56d63554a6c24"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 13",
+      "verdict": "accept",
+      "findings": "Verified event quantifiers, source comparison, component factorization and absence of mathematical changes in the typeset release."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 53",
+      "verdict": "accept",
+      "findings": "Reconstructed the path matching bound and exceptional cycles, and verified that the typeset manuscript preserves all inequalities. The project uses lab names for public contributor credit."
+    }
+  }
+}
