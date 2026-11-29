@@ -1,0 +1,80 @@
+
+$ [independent local K=3 recount] python3 h6_exact5_lab14_local_counts.py
+short=a edges=8 total=172186884 local_K3=115584228 remaining=56602656
+short=b edges=8 total=172186884 local_K3=115584228 remaining=56602656
+short=c edges=8 total=172186884 local_K3=115584228 remaining=56602656
+short=d edges=8 total=172186884 local_K3=115584228 remaining=56602656
+short=e edges=8 total=172186884 local_K3=115584228 remaining=56602656
+short=f edges=8 total=172186884 local_K3=115584228 remaining=56602656
+disjoint split {a,b,c}|{d,e,f}: 169,807,968 post-local maps per side
+
+$ [exhaustive scan compile] g++ -O3 -std=c++17 h6_exact5_lab14_prefix_search.cpp -o search
+
+$ [exhaustive scan] ./search
+tested=10000008/516560652 large=17 unresolved=0
+tested=20000004/516560652 large=18 unresolved=0
+tested=30000000/516560652 large=19 unresolved=0
+tested=40000008/516560652 large=20 unresolved=0
+tested=50000004/516560652 large=20 unresolved=0
+tested=60000000/516560652 large=23 unresolved=0
+tested=70000008/516560652 large=24 unresolved=0
+tested=80000004/516560652 large=25 unresolved=0
+tested=90000000/516560652 large=41 unresolved=0
+tested=100000008/516560652 large=42 unresolved=0
+tested=110000004/516560652 large=42 unresolved=0
+tested=120000000/516560652 large=46 unresolved=0
+tested=130000008/516560652 large=46 unresolved=0
+tested=140000004/516560652 large=46 unresolved=0
+tested=150000000/516560652 large=48 unresolved=0
+tested=160000008/516560652 large=49 unresolved=0
+tested=170000004/516560652 large=66 unresolved=0
+short=a long_positions=bcdef total=172186884 local_K3=115584228 first_K2_to_K5=56602590 first_K6_plus=66 unresolved=0
+tested=180000000/516560652 large=79 unresolved=0
+tested=190000008/516560652 large=80 unresolved=0
+tested=200000004/516560652 large=80 unresolved=0
+tested=210000000/516560652 large=80 unresolved=0
+tested=220000008/516560652 large=80 unresolved=0
+tested=230000004/516560652 large=80 unresolved=0
+tested=240000000/516560652 large=80 unresolved=0
+tested=250000008/516560652 large=80 unresolved=0
+tested=260000004/516560652 large=87 unresolved=0
+tested=270000000/516560652 large=94 unresolved=0
+tested=280000008/516560652 large=94 unresolved=0
+tested=290000004/516560652 large=94 unresolved=0
+tested=300000000/516560652 large=94 unresolved=0
+tested=310000008/516560652 large=94 unresolved=0
+tested=320000004/516560652 large=94 unresolved=0
+tested=330000000/516560652 large=94 unresolved=0
+tested=340000008/516560652 large=102 unresolved=0
+short=b long_positions=acdef total=172186884 local_K3=115584228 first_K2_to_K5=56602614 first_K6_plus=42 unresolved=0
+tested=350000004/516560652 large=154 unresolved=0
+tested=360000000/516560652 large=161 unresolved=0
+tested=370000008/516560652 large=162 unresolved=0
+tested=380000004/516560652 large=168 unresolved=0
+tested=390000000/516560652 large=168 unresolved=0
+tested=400000008/516560652 large=174 unresolved=0
+tested=410000004/516560652 large=180 unresolved=0
+tested=420000000/516560652 large=180 unresolved=0
+tested=430000008/516560652 large=187 unresolved=0
+tested=440000004/516560652 large=234 unresolved=0
+tested=450000000/516560652 large=234 unresolved=0
+tested=460000008/516560652 large=240 unresolved=0
+tested=470000004/516560652 large=246 unresolved=0
+tested=480000000/516560652 large=246 unresolved=0
+tested=490000008/516560652 large=250 unresolved=0
+tested=500000004/516560652 large=253 unresolved=0
+tested=510000000/516560652 large=260 unresolved=0
+short=c long_positions=abdef total=172186884 local_K3=115584228 first_K2_to_K5=56602458 first_K6_plus=198 unresolved=0
+source prefix h6^3(a): acebdfafeadfbdcbceacebceafe
+owned profiles: short positions a,b,c; maps=516560652
+local adjacent-long K=3 witnesses: 346752684
+first K=2..5 witnesses after local pruning: 169807662
+first K=6..100 witnesses: 306
+unresolved after checking all feasible half-lengths: 0
+
+$ [independent certificate verifier] python3 verify_h6_exact5_lab14_certificates.py
+validated all saved K=6..100 exact-five factors, offsets, and equal Parikh halves
+all three owned profiles have 172,186,884 maps; local K=3=115,584,228 each; unresolved=0
+large-certificate rows: 306; period distribution={6: 276, 7: 30}
+
+All three regenerated tables match the frozen evidence byte-for-byte.
