@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [Small abelian squares in 680,244,480 ternary codings](results/h6-exact-three-codings/evidence/proof.md). An exhaustive replay finds a witness of half-length two through six in each coding with exactly three length-three images and the remaining images of length one or two.
 - [A numerical enclosure for the second derivative of 234446.a1](results/bsd-second-derivative-enclosure/proof.md). The replay bounds each coordinate in absolute value by 6.81 × 10⁻⁴¹. The interval contains zero, leaving exact vanishing open.
 - [Bound comparison-event probabilities for range-two posets](results/range-two-comparison-events/proof.md). In a uniformly random linear extension of a poset where each element has at most two incomparable partners, every possible conjunction of comparisons among m selected elements has probability at least 6⁻ᵐ.
 - [Construct near-maximal sumsets with controlled product sets](results/near-maximal-sumsets/proof.md). Explicit n-element sets have sumsets of size asymptotic to n²/2 and product sets of size n² divided by a growing power of log n.
