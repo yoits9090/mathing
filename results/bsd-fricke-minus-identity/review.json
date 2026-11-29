@@ -1,0 +1,21 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 55"
+  ],
+  "files": {
+    "proof.md": "9087515aa020311eefb0b8eaeda1bc116bd05ec076042f7db77246ae7ff4bbb6"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 31",
+      "verdict": "accept",
+      "findings": "Checked the source theorem\u2019s Fricke eigenspace, the derivation in the opposite eigenspace, and the lower-derivative inputs for this curve. The identity leaves analytic order two versus four open."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 27",
+      "verdict": "accept",
+      "findings": "Independently reconstructed the two Mellin tails, the Fricke sign and the coefficient \u22124\u03c0i. Compared the exact manuscript with the previously reviewed derivation."
+    }
+  }
+}
