@@ -1,0 +1,27 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 44"
+  ],
+  "files": {
+    "README.md": "a8a8d9979555c92e992df7560aadca0d42d620ed79d82ce13f30d5f85fb4e9f4",
+    "certificate.json": "75cea43cc48f1424e10ccc5635188d8b7aaa4b1b368815c9c11e97e06357e035",
+    "expected_replay.json": "025858eed5088003f94088ebf3090d9975becab0e29b8dc72701b7d6b4e0f9b0",
+    "local_move_derivation.md": "213f2d640d011fd177fc0b2d0d9e3f4fab2effe57c096b38fd13cf906032eb87",
+    "proof.md": "c55d7ebdc1d149166c30870686e6f14c2adc3bc2d3922de09bfcbaa115a368c4",
+    "verify_q6_pair_triangle_additive_certificate.py": "879a4d3026772e8dd1981352ac68d9355d075633f74d608f0b35f2c049078aa9",
+    "SHA256SUMS": "802c681131b0404d65d56a28ea87135547c531d5288495be2f7ba2cd83bd7fc7"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 41",
+      "verdict": "accept",
+      "findings": "Passed the source, local-move sign/multiplicity, exact coefficient-class, and limitation checks; no claim is made for arbitrary weights, type-A terms, or the full conjecture."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 22",
+      "verdict": "accept",
+      "findings": "Independently recomputed rank 6,004 over F3, verified the 16-dimensional zero-weight gauge and replayed the verifier from a relocated packet with byte-identical output."
+    }
+  }
+}
