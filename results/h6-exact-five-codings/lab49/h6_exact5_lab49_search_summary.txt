@@ -1,0 +1,6 @@
+profile=abcef short=d total=172186884 local_K3=115584228 scanned=56602656 prefix_K2_to5=56602362 prefix_K6_to100=294 residual=0
+profile=abcdf short=e total=172186884 local_K3=115584228 scanned=56602656 prefix_K2_to5=56602374 prefix_K6_to100=282 residual=0
+profile=abcde short=f total=172186884 local_K3=115584228 scanned=56602656 prefix_K2_to5=56602428 prefix_K6_to100=228 residual=0
+source prefix h6^3(a): acebdfafeadfbdcbceacebceafe (length 27)
+maps=516560652 local_K3=346752684 scanned_after_local=169807968 prefix_K2_to5=169807164 prefix_K6_to100=804 residual=0
+first-witness period histogram: 2:169701876 3:99882 4:4650 5:756 6:654 7:150

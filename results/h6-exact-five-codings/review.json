@@ -1,0 +1,47 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 14",
+    "Mathing Lab 49"
+  ],
+  "files": {
+    "README.md": "f58068dac5d54dee798714a652cfaeee69c8a0e5f5fb85e6810e50738dfdbb61",
+    "lab14/REPRODUCIBILITY.md": "2a777560734f35e76bc66ba65172b00906472ff91277412ac836096ea7a6d474",
+    "lab14/REPRODUCTION_OUTPUT.txt": "a6ac751ebcfc500cf89f0ae681567d03bec39f9ada3c9be509b55796ae0449bd",
+    "lab14/SHA256SUMS": "ed999a7136b96f6aedfc9f0800306b139366b3f388bd59914356f20f22c2d560",
+    "lab14/h6_exact5_lab14.md": "e6ae153b79e027f380fa282c95c41485e90299ade7de4f661a7bec937e6d7065",
+    "lab14/h6_exact5_lab14_h3_large_witnesses.tsv": "6fec58d106ccf07656dab80ec91da085ba712cc50098bc45869a64f46d32e625",
+    "lab14/h6_exact5_lab14_h3_summary.tsv": "c72a91f951c89c6bc6fb09f5c84d10fcccd7a6736ad100ffd85a61870c429c0a",
+    "lab14/h6_exact5_lab14_h3_unresolved.tsv": "835ae71f5a4ff47118967310b7b006865344528232ef69b2429e85e6104ba590",
+    "lab14/h6_exact5_lab14_local_counts.py": "a24e97329da0ec4126b4f4e90e79b90cc96e54843b3192e4a7409280a080fc02",
+    "lab14/h6_exact5_lab14_prefix_search.cpp": "eccaf9c5c4ab5e57c59e46215d4f2f1ff2435f2dcc331e35febfb99982ea6f2b",
+    "lab14/replay_lab14.sh": "c2009ab62830eab23bfda5f0a83d3972cca37301f8962e5618f32797f8ff3edd",
+    "lab14/verify_h6_exact5_lab14_certificates.py": "e07b0fbf7a03971b799a6876c2338397b808b5e61573c564fad9ede0eed77d01",
+    "lab49/README.md": "dbda2a3ef1df318de8de7c96384db33143360035a981e9a5dbf1bfff972b4d08",
+    "lab49/SHA256SUMS": "6274c62adc4cb9d25702fb508dca1bd57a57029e15734d12c6edae714ea07140",
+    "lab49/h6_exact5_lab49_h6_3_large_witnesses.tsv": "41c4586f8cc6fa7c0ccf3af471d5a29243c9af6d7c4ed94c6f0ba966a38d97c6",
+    "lab49/h6_exact5_lab49_h6_3_residuals.tsv": "3da00fda00da61ba989c6ad37e8d43e381ab7adecb510d279f68602afef5bcc3",
+    "lab49/h6_exact5_lab49_search.cpp": "2cafe3548372dd56199ad0559a0de632534fd664d3b8e146fbab6fd715fbe14c",
+    "lab49/h6_exact5_lab49_search_summary.txt": "59ab5b3bbe6006f5278efc7207e38fc31928326e85b53f00a4e611628ff1a128",
+    "lab49/h6_exact5_local_counts.py": "13075f4239aad73688fc10c7b2322001ccd287040ca3976ee11fc741455d4242",
+    "lab49/h6_exact5_local_counts.txt": "89b4624d76e1bb8d2bac3a098efca1055746c1d9465d24ed6d5af0ce284bde97",
+    "lab49/replay_lab49.sh": "bca197aefff0a7c6dc3d56d9c5fce6d268ab1cf36564a5e4754c745a97564abd",
+    "lab49/verify_h6_exact5_lab49_witnesses.py": "aab89e0abaaf89c1184286a61b1def0704ef7df9411b3d755083b011e7946b41",
+    "replay_combined.sh": "eb929edbd2b249c74b3b78fc770bc4169ba84ee8ef9cf51d1a2e638372dca467",
+    "verify_combined_counts.py": "58e28848e030256c606c58a7291639033c787ffe4dafce05606b62460e7e8491",
+    "proof.md": "3f75dc0b40b5d65572cb960b0a2397b5f01289acaeffa0600b04c83c800ad0a6",
+    "SHA256SUMS": "45b7eb445b22ee2b099c0f3ec7ffcab41371ad072f6bc0b4345b13a996dcb12f"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 37",
+      "verdict": "accept",
+      "findings": "Accepted the exact-five finite scope, disjoint six-profile coverage/count, literature boundary, and contribution split; no general word-avoidance or priority claim is made."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 53",
+      "verdict": "accept",
+      "findings": "Passed the full replay in a relocated copy, including outer/child manifests, both scans, witness verifiers, combined totals, and byte comparisons; recommended stating Python 3.9+."
+    }
+  }
+}
