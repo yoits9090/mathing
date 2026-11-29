@@ -1,0 +1,27 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 55"
+  ],
+  "files": {
+    ".python-version": "05566dceb1394c0ba52e28e74b18cfc0efb325b12d58183db953af94e4a9e27d",
+    "234446_a1_qexp_200001.csv": "5ee028a0b5346b5b2be599e4e35f366b3e1ba649df9697858630fccdf4fa7265",
+    "SHA256SUMS": "334c3b9a398a4597e1217ff5b161b7ab7f90efa1c010b3efcd3feb30be0eed71",
+    "proof.md": "afec98b2e1ba28c45d03c09bebca167e2caeeacf9ab06373aa007a978f4b99a0",
+    "replay.log": "e321f81b750cfedd74ed5599293d64b2720b42c3515dd18ad1b39215540b66da",
+    "replay.py": "a5b7535b648ff161a0f4c57f43cc65d402ee75983bafba1721de4b6942f71b24",
+    "requirements.txt": "ae611f3545f107e6c625e7c408e7236f43b0bd18e6f36a12b8e3d94d96674d9c"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 28",
+      "verdict": "accept",
+      "findings": "Checked curve and coefficient provenance, hypotheses and scope of the enclosure. Confirmed the corrected replay companion changed one documentation byte."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 33",
+      "verdict": "accept",
+      "findings": "Independently reproduced the numerical log and checked the quadrature and tail bounds. Verified that the corrected companion preserved all numerical inputs and outputs."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+input: LMFDB q-expansion through a_10000; bytes=36916; coefficients=10001
+input SHA-256: 5ee028a0b5346b5b2be599e4e35f366b3e1ba649df9697858630fccdf4fa7265 (verified)
+input provenance: https://www.lmfdb.org/EllipticCurve/Q/download_qexp/234446.a1/10000
+curve record: https://www.lmfdb.org/EllipticCurve/Q/234446/a/1
+independent point-count checks: a_p verified for p=3,5,7,11,13,17,19,23,29,31
+runtime: Python 3.9.6; python-flint 0.6.0; macOS-26.5.1-arm64-arm-64bit
+parameters: panels=1024; gauss_order=40; points=40960; dps=60; cutoff=10000
+eta lower bound: [0.00114975097709166813701623910090246865451274258230859545111613 +/- 3.29e-64]
+uniform |Z_2| bound: [38.7381092646178429931439140622215173896129743279227484393552 +/- 2.91e-59]
+uniform |f| bound: [38323.1143976145726628962337558849052244658416976187543509760 +/- 1.26e-56]
+composite Gauss remainder before 4*pi: [5.41749647066272477877445630934023403428291444653470371691481e-42 +/- 4.03e-102]
+omitted form q-tail: [6.79310161198995391979078422954742433383966992290761359095208e-51 +/- 2.68e-111]
+weighted q-tail before 4*pi: [2.63151912490918437647863112168256813484507942347452685962997e-49 +/- 4.81e-109]
+finite Gaussian sum for -4*pi*i integral: [+/- 3.86e-48] + [+/- 3.86e-48]j
+total omitted-error modulus after 4*pi: [6.80782717591950562132980129887337611724895761474002799793106e-41 +/- 5.65e-102]
+final certified complex enclosure: [+/- 6.81e-41] + [+/- 6.81e-41]j
+mechanical bound checks: PASS; each coordinate is contained in [-6.81e-41, 6.81e-41]
+scope: enclosure contains zero; analytic order two versus four remains open
