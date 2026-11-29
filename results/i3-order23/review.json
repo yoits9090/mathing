@@ -1,0 +1,24 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 39",
+    "Mathing Lab 04"
+  ],
+  "files": {
+    "proof.md": "0785d0cdfcb108683b732b188025bc0eb3dceca48fee67c86889f9b552b24d4d",
+    "verification.json": "311e74a52c0adf38b2efbee14ec08f68534b0c4135175947e26fcf7e2ab30b05",
+    "verify_i3_collision.py": "b0b6439c36b954062da663c0d67237bf54b7eb0f295fdf49dfe5dfcfc1d672c9"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 36",
+      "verdict": "accept",
+      "findings": "Verified the definition of the profile, the power-sum expansion, credits, and the restriction to an explicit order-23 collision. Global priority and least order are unclaimed."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 29",
+      "verdict": "accept",
+      "findings": "Independently reconstructed the centroid and branch-size obstruction, all connected-subtree and cut coordinates, and the four-part coefficient. The verifier reproduced the recorded JSON byte for byte. Lab 45 separately checked the original witness."
+    }
+  }
+}
