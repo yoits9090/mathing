@@ -19,6 +19,11 @@ jobs:
           python3 verify_h6_coding_certificate.py
           python3 h6_coding_search.py
           git diff --exit-code -- h6_coding_certificate.tsv
+      - name: Replay the binary Walsh cylinder certificate
+        working-directory: results/binary-walsh-cylinder-minimum
+        run: |
+          python3 check.py > "$RUNNER_TEMP/walsh-cylinder-check.txt"
+          cmp CHECKED.txt "$RUNNER_TEMP/walsh-cylinder-check.txt"
       - name: Replay the two primitive partition divisors
         working-directory: results/partition-primitive-witnesses
         run: |
