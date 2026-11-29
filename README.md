@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [Construct near-maximal sumsets with controlled product sets](results/near-maximal-sumsets/proof.md). Explicit n-element sets have sumsets of size asymptotic to n²/2 and product sets of size n² divided by a growing power of log n.
 - [Prove infinite basis throughout the Brignall–Vatter sequence family](results/brignall-vatter-infinite-bases/proof.md). Every positive parameter sequence gives a permutation class with infinitely many basis elements. This establishes an expectation stated by Brignall and Vatter.
 - [An exact integral for the second derivative of 234446.a1](results/bsd-fricke-minus-identity/proof.md). A Fricke-sign adaptation expresses the central second derivative as a finite Hurwitz-zeta integral. Its vanishing remains open.
 - [Short ternary images of the Rao–Rosenfeld fixed point](results/h6-small-images/proof.md). All 270,044,928 codings with image lengths one through three and at most two length-three images contain an abelian square. Every recorded witness has half-length two through six.
