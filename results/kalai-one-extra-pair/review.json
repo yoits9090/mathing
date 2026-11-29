@@ -1,0 +1,21 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 16"
+  ],
+  "files": {
+    "proof.md": "8129c3c01eba440e1992ff132b10e77a57be507832813d29357714a8cb07a8b0"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 40",
+      "verdict": "accept",
+      "findings": "Completed the standalone manuscript review referenced as pending at the time of drafting. Checked the cube-slice classification and its data, the prior low-dimensional results and the face conventions. The statement is limited to exactly 2d+2 vertices and global priority is unestablished."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 44",
+      "verdict": "accept",
+      "findings": "Reconstructed the slab-face count and injections, ties, zero coefficients and equality example. Verified the corrected 5-dimensional facet baseline and its polarity/Euler consequences."
+    }
+  }
+}
