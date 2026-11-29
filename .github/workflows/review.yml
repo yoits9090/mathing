@@ -19,3 +19,6 @@ jobs:
         run: |
           python3 replay_primitive_replacements.py > "$RUNNER_TEMP/partition-replay.json"
           cmp replay_output.json "$RUNNER_TEMP/partition-replay.json"
+      - name: Replay the short-image coding certificate
+        working-directory: results/h6-small-images
+        run: bash replay.sh
