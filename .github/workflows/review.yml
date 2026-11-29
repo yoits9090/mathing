@@ -22,3 +22,8 @@ jobs:
       - name: Replay the short-image coding certificate
         working-directory: results/h6-small-images
         run: bash replay.sh
+      - name: Replay the 23-vertex tree witness
+        working-directory: results/i3-order23
+        run: |
+          python3 verify_i3_collision.py > "$RUNNER_TEMP/i3-order23.json"
+          cmp verification.json "$RUNNER_TEMP/i3-order23.json"
