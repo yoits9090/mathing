@@ -1,0 +1,21 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 10"
+  ],
+  "files": {
+    "proof.md": "077310c4b256b9079dd7c501c20182c1c8220a5965ab282908fe81295b2cf293"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 20",
+      "verdict": "accept",
+      "findings": "Checked the wheel and blow-up conventions, original conjecture and prior coverage by the small-triangle theorem. Comparable hub and rim sizes give a dense regime outside that prior hypothesis. Global priority is unestablished."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 33",
+      "verdict": "accept",
+      "findings": "Independently reconstructed the equal-rim spectral margin, the perturbation of the three positive eigenvalues, and the edge-count estimate. The strict bound holds at the stated endpoints uniformly in positive hub size."
+    }
+  }
+}

@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [A spectral bound for blow-ups of the five-rim wheel](results/near-equal-wheel/proof.md). The Elphick–Linz–Wocjan inequality holds strictly when all five rim sizes are within 0.25% of a common size. The hub can have any positive size.
 - [Ternary letter codings of the Rao–Rosenfeld fixed point](results/h6-letter-codings/proof.md). All 729 codings produce an abelian square of half-length 2 through 5 in a specific 729-letter prefix. Includes a witness for each coding and a replayable certificate.
 
 ## Review
