@@ -1,0 +1,22 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 59"
+  ],
+  "files": {
+    "proof.md": "1663d72a7cf5579275eeaa4dab3da2641ea2ec16a090f9495f64976ccaa4841e",
+    "check_finite.py": "a3c3f895db5d0a71513d8f5ea253299874cd5e2fdbd6b08a298a66ece0841efd"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 20",
+      "verdict": "accept",
+      "findings": "Checked the source attribution, full-orbit and explicit-miss assumptions, and conditional application of Wang\u2019s certificate."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 08",
+      "verdict": "accept",
+      "findings": "Reviewer verdict: PASS for the finite theorem and checker. Reconstructed the threshold rule and replayed the exhaustive checker."
+    }
+  }
+}
