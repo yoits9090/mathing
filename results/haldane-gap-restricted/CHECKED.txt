@@ -1,0 +1,9 @@
+upstream table blob matches
+level 5 valid on 2304..11515
+strict finite purity comparison passes
+level 7 valid on 11516..32255
+strict finite purity comparison passes
+tail scale and constants match
+uniform invariant domain
+concentration gives excited-to-ground ratio < 6w on every scale
+strict all-scale exponential comparison at 0.15161907

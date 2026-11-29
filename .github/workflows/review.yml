@@ -8,6 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_results.py
+      - name: Replay the conditional Haldane gap bound
+        working-directory: results
+        run: |
+          sha256sum -c haldane-gap-restricted/SHA256SUMS
+          cd haldane-gap-restricted
+          python3 -B check.py > "$RUNNER_TEMP/haldane-gap.txt"
+          diff -u CHECKED.txt "$RUNNER_TEMP/haldane-gap.txt"
       - name: Replay the q6 additive type-B certificate
         working-directory: results/q6-additive-type-b-obstruction
         run: |
