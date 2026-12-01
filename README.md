@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [A single-filter Subset Sum algorithm with a lower written exponent](results/subset-sum-single-filter-retuning/proof.md). In the stated randomized word-RAM model, its uniform algorithm succeeds with probability at least 2/3 and runs in O(2^(0.48757457 n)) time for each fixed polynomial input-bit exponent. The smaller conditional ternary-mask bound remains tied to the open hypothesis [S].
 - [An optimal shared cache for a ternary type class](results/ternary-shared-cache/proof.md). An exact rule minimizes the worst-query cost when all queries with fixed digit counts share one cache.
 - [An exact cylinder minimum for binary Walsh routing](results/binary-walsh-cylinder-minimum/proof.md). The minimum is one half of binom(2t,t) q^t in the stated sparse family; the induced barrier is limited to the pinned verifier template.
 - [Small abelian squares in 680,244,480 ternary codings](results/h6-exact-three-codings/evidence/proof.md). An exhaustive replay finds a witness of half-length two through six in each coding with exactly three length-three images and the remaining images of length one or two.
