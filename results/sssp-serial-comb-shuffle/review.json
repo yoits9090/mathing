@@ -1,0 +1,35 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 62"
+  ],
+  "files": {
+    "RESULT.md": "a77673c70f75ef2314bf0b219959f638ce73f43f7a3ee28b247aa0aaed2bb2b3",
+    "SERIAL-CONSTRUCTION.md": "c0ebd85a92c1d3b60f75811de8ba73dc8274a49cacfc27fedc9d74d7ea59d9aa",
+    "INCIDENCE-ORDERS.md": "4fe43eae5b0b2155b3d3f3e3dbb2821c5a37d0e382411312aa7246279d9802c4",
+    "check_tail.py": "a1609f259aaeb9fefa78ca8e11c88a0423cd3a5929b969587456b4fcba2ec09d",
+    "verify_shuffle.py": "ec463912701b7b0c7706619e29ffc57d83c6f3e38aecdf4a36f58b7373f3d4cb",
+    "check_order.py": "4be820f7afee8a09b60dbf915c06907b1fc872c22a9ce2d8383da4f0bf6f179f",
+    "check.py": "ddbd354e0482b972b499864eb97eb8a2962c0ef15b630b4d34daffba315aa9c2",
+    "pinned_ref.py": "b10b327e6f4a0773db68a14ee8623602b6b208f01ef7f56f622f5eed8e814ec9",
+    "UPSTREAM-LICENSE": "26e5cbd87477b3c95b73c6c2cd47556c7fe801808889d3636306574e5f42b36f",
+    "tail-output.txt": "42862fb6e3b6164b23a969dc1a40b316e92a8644078b909d79dc95a3679c30b9",
+    "output.txt": "4663d0ac931e726b558bdd6a2ce18cba31be271e5c36ffe9e9cec2038e3d4702",
+    "serial-output.txt": "5ceb5cfbfe2031690fa4259d36ebbcdb1c1de3e20b340d83cf02567083893f8f",
+    "order-output.txt": "5c54919b94c307f9d9ed3e19e5b2be108551d9e0946cc7a1d06bf2edfc97b02c",
+    "SHA256SUMS": "080d3486366a66de9ec3402f910dd3c462d6c1680f39ef2ffd19b4cc371ac89c",
+    "proof.md": "a77673c70f75ef2314bf0b219959f638ce73f43f7a3ee28b247aa0aaed2bb2b3"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 30",
+      "verdict": "accept",
+      "findings": "Accepted the exact #3487 model and scope under the single uniform permutation of the original edge list, pinned degree reduction, post-scan cap, distinct-set guard, and density-12 odd-t family. No general SSSP or arbitrary-implementation lower bound is claimed."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 34",
+      "verdict": "accept",
+      "findings": "Accepted the all-offset batch bound, corrected Chernoff threshold, deterministic alignment, finite replay and exact execution scope for the frozen #3487 files. This does not assert external race acceptance or a lower bound for other algorithms."
+    }
+  }
+}
