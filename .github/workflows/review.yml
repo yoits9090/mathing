@@ -111,6 +111,9 @@ jobs:
       - name: Verify the pinned Heilbronn R5 release packet
         working-directory: results/heilbronn-r5-sampling-exponent
         run: sha256sum -c SHA256SUMS
+      - name: Verify the Heilbronn height-179 release packet
+        working-directory: results/heilbronn-height179-convolution-identity/release-packet
+        run: python3 -B verify_release.py
       - name: Replay the pinned serial-shuffle SSSP packet
         working-directory: results/sssp-serial-comb-shuffle
         run: |

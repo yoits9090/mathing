@@ -1,0 +1,4 @@
+Eligible lower triples: [(((0, 0, 0), -1), 1), (((0, 0, 0), 1), 1), (((0, 1, 2), 1), 1), (((0, 2, 1), -1), 1), (((1, 0, 2), -1), 1), (((1, 2, 0), 1), 1), (((2, 0, 1), 1), 1), (((2, 1, 0), -1), 1)]
+Contributions per ordered assignment: 576 out of 103680
+p=2: all 512 ordered triples passed; 336 nonzero coefficients.
+p=3: all 19683 ordered triples passed; 0 nonzero coefficients.
