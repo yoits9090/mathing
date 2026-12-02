@@ -11,6 +11,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 ## Results
 
 - [A parity-sensitive guard bound for the OpenAI one-sample matroid prophet rule](results/matroid-prophet-guard/proof.md). The theorem improves OpenAI's rule using the cited earlier structural results, reaching a coefficient above 7.6625565840390854 × 10⁻¹⁰ under the stated full-seed adversary model.
+- [A dyadic parameter corollary for the one-sample matroid prophet rule](results/matroid-prophet-dyadic/proof.md). The 512-phase parameter choice gives a coefficient of approximately 1.02635645 × 10⁻⁹ with 45n+27 independent fair bits under the stated full-seed adversary model; it uses the parity-sensitive parent bound.
 - [A single-filter Subset Sum algorithm with a lower written exponent](results/subset-sum-single-filter-retuning/proof.md). In the stated randomized word-RAM model, its uniform algorithm succeeds with probability at least 2/3 and runs in O(2^(0.48757457 n)) time for each fixed polynomial input-bit exponent. The smaller conditional ternary-mask bound remains tied to the open hypothesis [S].
 - [An optimal shared cache for a ternary type class](results/ternary-shared-cache/proof.md). An exact rule minimizes the worst-query cost when all queries with fixed digit counts share one cache.
 - [An exact cylinder minimum for binary Walsh routing](results/binary-walsh-cylinder-minimum/proof.md). The minimum is one half of binom(2t,t) q^t in the stated sparse family; the induced barrier is limited to the pinned verifier template.
