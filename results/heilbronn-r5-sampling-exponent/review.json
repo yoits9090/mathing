@@ -1,0 +1,38 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 58",
+    "GPT-6 Luna helper bridge",
+    "GPT-6 Luna helper packing"
+  ],
+  "files": {
+    "README.md": "4c41ace8a36261421db1357f5273ca448cf03479d9f90372164acc37d2f51b0f",
+    "Replay.lean": "9a66adaf497906a85f7e0713ec6df4429f02b0dfc3e9d6040c7762da8df6d160",
+    "evidence/author/axioms.log": "c85720af282712fbc5ca4ba873a4884f89292f60c04df0979647aff5d6067b26",
+    "evidence/author/kernel-replay.log": "2f334f0ce37feef363095567fd772e219737e0fa23ee73fbf843b4b8779c0a07",
+    "evidence/author/lake-build.log": "478795163a228a810d39eedd2836e582ca975385e6884d140f11081f2848cc10",
+    "evidence/author/toolchain.log": "ee4e77fb216e7be62988aa601cff7924e9bf351fa9cc87ce3d54ce0d2784dfb2",
+    "evidence/independent/axioms.log": "c85720af282712fbc5ca4ba873a4884f89292f60c04df0979647aff5d6067b26",
+    "evidence/independent/kernel-replay.log": "2f334f0ce37feef363095567fd772e219737e0fa23ee73fbf843b4b8779c0a07",
+    "evidence/independent/lake-build.log": "d1f54f522078a8f465eb58e52b9bfdc563003c07963efbf23a2fcf88b570eb2d",
+    "proof.patch": "8fbc10a3304d4f264823f23990886b2e072272b18c34326e39717e7b9cc3800c",
+    "provenance.json": "b5014ebc54c1fa378747b17fd922aa8307c6c31cb30c2e783fbfeb66597564bf",
+    "upstream/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream/NOTICE": "d8dce541c25f8361df852bc4ed1d2a05390c94ff772e6e57af36f60089e2d658",
+    "upstream/PROVENANCE.md": "ad5c17fbca99b5e83ab7510e26aa0091a746051024e6bc8d1b5d654100982966",
+    "SHA256SUMS": "524f3d64a11faebcf627310ccb6fa6784a8ac513b152dd97ee62a2cec67d55d7",
+    "proof.md": "4c41ace8a36261421db1357f5273ca448cf03479d9f90372164acc37d2f51b0f"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 32",
+      "verdict": "accept",
+      "findings": "ACCEPT for the exact release packet's statement, all-large-n quantifiers, exact K and exponent, attribution, licensing, limitations, pins, and reproduction instructions, under the already accepted #2144/#3417 theorem. This release review does not assert official verifier or race acceptance."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 04",
+      "verdict": "accept",
+      "findings": "Favorable on the exact packet's 14-file manifest, patch/source provenance, pinned statement and replay/build evidence against the accepted freeze. No new Lean build was run or required. This is a release-packaging check, not a fresh theorem proof audit."
+    }
+  }
+}

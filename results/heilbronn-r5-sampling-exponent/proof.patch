@@ -1,0 +1,632 @@
+diff --git a/AxCheck.lean b/AxCheck.lean
+index 222e5da..0d943ca 100644
+--- a/AxCheck.lean
++++ b/AxCheck.lean
+@@ -1,6 +1,8 @@
+ import Submission
++
++#check (Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound ((2 : ℚ) / 12595592531665623866027733375355367421223861997592773009377338033421282701647170146551067667183576710836454033244575180212798441722405442232178595419663181841141671919704389172371826346602976485936159920341724819624245816071337514089091))
++example : (1 : ℚ) / 138611120630192845449848501984762489503949180120972521287304259199089718296986575839672803644586516021090063092820239685405507227054093124597541492458051962596474875313132928055153805949190893429472432269634916029759500562026384000100000 < 2 / 12595592531665623866027733375355367421223861997592773009377338033421282701647170146551067667183576710836454033244575180212798441722405442232178595419663181841141671919704389172371826346602976485936159920341724819624245816071337514089091 := by norm_num
+ #print axioms Race.bound
+-#print axioms OAI.Problem355.Bridge.bound_stageB
+-#print axioms OAI.Problem355.Bridge.heilbronnT_val
+-#print axioms OAI.Problem355.Bridge.heilbronnK_val
+-#print axioms OAI.Problem355.Bridge.eta_eq_heilbronnExponent
++#print axioms OAI.Problem355.Bridge.r5_config_eventually
++#print axioms OAI.Problem355.Bridge.r5_every_n
++#print axioms OAI.Problem355.Bridge.every_large_n_from_prime_growth
+diff --git a/Submission.lean b/Submission.lean
+index 7a75a88..9b03706 100644
+--- a/Submission.lean
++++ b/Submission.lean
+@@ -1,62 +1,14 @@
+-import Submission.HeilbronnStatement
+-import Submission.OAI.Geometry.HeilbronnTriangle
+-import Submission.Bridge.Assembly
+-
+-/-!
+-Big O Speedrun — Heilbronn triangle, Lean submission entry point.
+-
+-Board: https://bigospeedrun.com/other/heilbronn-triangle
+-Target per docs/targets.md: `theorem Race.bound : ... Bound ((p : ℚ) / q)`.
+-
+-Filed saving: eta = 1/(100000·K) with the EXACT K = heilbronnT² + 1 computed
+-in `Submission/Bridge/KBound.lean` (`heilbronnK_val`: 232-digit literal via
+-the factorial route — M literal → 6T = M(M−1)(M−2) → K = T²+1), so
+-
+-  eta = 1/1386111206301928454498485019847624895039491801209725212873
+-        0425919908971829698657583967280364458651602109006309282023968
+-        540550722705409312459754149245805196259647487531313292805515
+-        3805949190893429472432269634916029759500562026384000100000
+-
+-(237-digit denominator, numerator 1 ⇒ reduced) ≈ 7.2144·10⁻²³⁷ — the exact
+-symbolic exponent `heilbronnExponent = 1/(100000·K)` the OpenAI comparator
+-tree proves (`Submission/Bridge/Assembly.lean::bound_stageB` is stated AT
+-`heilbronnExponent`; the earlier crude floor `heilbronnK ≤ 10^232` and the
+-≤-monotonicity step are gone — the literal IS the exponent now).
+-
+-Provenance of the proof tree:
+-* `Submission/HeilbronnStatement.lean` is `challenges/heilbronn-triangle/
+-  VerifierStatement.lean` (bigospeedrun/verifier) copied byte for byte,
+-  git blob bff8ba7bc805b881893123eb9b26e348b2bb6ee8. It carries OpenAI's
+-  frozen `OAI.Problem355` definitions (openai/math@1581d4cb, Apache-2.0) and
+-  the parameterized `BigOSpeedrun.HeilbronnTriangle.Bound`.
+-* `Submission/OAI/Geometry/HeilbronnTriangle/**` is OpenAI's comparator proof
+-  tree (openai/math@1581d4cb, Apache-2.0), 243 modules, imports rewritten.
+-  Its `Definitions.lean` path is kept as a one-line re-export of the trusted
+-  statement so every ported module keeps its original import line.
+-* `Submission/Bridge/**` is new work: the section-8 interpolation that turns
+-  OpenAI's subsequence statement into this board's "every large n" statement.
+-
+-Axiom audit for `Race.bound`: exactly `[propext, Classical.choice, Quot.sound]`.
+-No `sorry`, no custom axioms, no `native_decide`.
+--/
++import Submission.Bridge.R5Assembly
++import Submission.Bridge.KBound
+ 
++/-- Amplifying the accepted sampling count by r⁴ gives the saving 10/(45435K+20). -/
+ theorem Race.bound :
+-    BigOSpeedrun.HeilbronnTriangle.Bound ((1 : ℚ) /
+-      138611120630192845449848501984762489503949180120972521287304259199089718296986575839672803644586516021090063092820239685405507227054093124597541492458051962596474875313132928055153805949190893429472432269634916029759500562026384000100000) := by
+-  have hcast : ((((1 : ℚ) /
+-      138611120630192845449848501984762489503949180120972521287304259199089718296986575839672803644586516021090063092820239685405507227054093124597541492458051962596474875313132928055153805949190893429472432269634916029759500562026384000100000) : ℚ) : ℝ)
+-      = (1 : ℝ) /
+-      (100000 *
+-        1386111206301928454498485019847624895039491801209725212873042591990897182969865758396728036445865160210900630928202396854055072270540931245975414924580519625964748753131329280551538059491908934294724322696349160297595005620263840001) := by
++    BigOSpeedrun.HeilbronnTriangle.Bound ((2 : ℚ) /
++      12595592531665623866027733375355367421223861997592773009377338033421282701647170146551067667183576710836454033244575180212798441722405442232178595419663181841141671919704389172371826346602976485936159920341724819624245816071337514089091) := by
++  unfold BigOSpeedrun.HeilbronnTriangle.Bound
++  have h : ((((2 : ℚ) / 12595592531665623866027733375355367421223861997592773009377338033421282701647170146551067667183576710836454033244575180212798441722405442232178595419663181841141671919704389172371826346602976485936159920341724819624245816071337514089091) : ℚ) : ℝ) =
++      10 / ((OAI.Problem355.heilbronnK * 45435 + 20 : ℕ) : ℝ) := by
++    rw [Nat.cast_add, Nat.cast_mul, OAI.Problem355.Bridge.heilbronnK_val]
+     norm_num
+-  have heta : (1 : ℝ) /
+-      (100000 *
+-        1386111206301928454498485019847624895039491801209725212873042591990897182969865758396728036445865160210900630928202396854055072270540931245975414924580519625964748753131329280551538059491908934294724322696349160297595005620263840001)
+-      = OAI.Problem355.heilbronnExponent :=
+-    OAI.Problem355.Bridge.eta_eq_heilbronnExponent
+-  obtain ⟨c, hc, N, hN⟩ := OAI.Problem355.Bridge.bound_stageB
+-  refine ⟨c, hc, N, fun n hn => ?_⟩
+-  obtain ⟨P, hcard, hsq, harea⟩ := hN n hn
+-  refine ⟨P, hcard, hsq, ?_⟩
+-  rw [hcast, heta]
+-  exact harea
++  rw [h]
++  exact OAI.Problem355.Bridge.r5_every_n
+diff --git a/Submission/Bridge/R5Assembly.lean b/Submission/Bridge/R5Assembly.lean
+new file mode 100644
+index 0000000..bc7d261
+--- /dev/null
++++ b/Submission/Bridge/R5Assembly.lean
+@@ -0,0 +1,45 @@
++import Submission.Bridge.R5Scale
++import Submission.Bridge.R5Law
++import Submission.Bridge.R5Interpolation
++
++namespace OAI.Problem355.Bridge
++open Parameters Parameters.PrimeParameterData
++noncomputable section
++
++theorem r5_every_n :
++    ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
++      ∃ P : Finset Point, P.card = n ∧ pointsInUnitSquare P ∧
++        triangleAreasAtLeast P
++          (c * Real.rpow (n : ℝ) (-2 + 10 / ((heilbronnK * 45435 + 20 : ℕ) : ℝ))) := by
++  obtain ⟨R, hR⟩ := r5_config_eventually
++  let A : ℕ := heilbronnK * 45435 + 20
++  have hA : 10 ≤ A := Nat.le_trans (by decide : 10 ≤ 20) (Nat.le_add_left 20 _)
++  let C : ℝ := max 1 (Real.sqrt (cubeTauConst heilbronnK))
++  have hC : 0 < C := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
++  apply every_large_n_from_prime_growth (α := A)
++    (r0 := max (max R (400 * heilbronnK ^ 2)) 2)
++    (by omega) hA C hC
++  intro r hr hrprime
++  have hRr : R ≤ r := ((le_max_left _ _).trans (le_max_left _ _)).trans hr
++  have h400 : 400 * heilbronnK ^ 2 ≤ r :=
++    ((le_max_right _ _).trans (le_max_left _ _)).trans hr
++  have h2 : 2 ≤ r := (le_max_right _ _).trans hr
++  obtain ⟨D⟩ := exists_primeParameterData heilbronnK_ge_two h400
++  obtain ⟨P, hcard, hsq, harea⟩ := hR r hRr hrprime D
++  obtain ⟨hl, hu⟩ := r5_size D
++  refine ⟨P, ?_, ?_, hsq, ?_⟩
++  · rw [hcard]
++    exact hl
++  · rw [hcard]
++    exact hu.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
++  · intro p hp q hq t ht hpq hpt hqt
++    have h := r5_area D h2 (harea p hp q hq t ht hpq hpt hqt)
++    have hcardpos : 0 < r^4 * D.sampleCard := by
++      exact lt_of_lt_of_le (pow_pos D.r_pos _) hl
++    rw [hcard]
++    apply (div_le_iff₀ (mul_pos (by norm_num) (sq_pos_of_pos
++      (Nat.cast_pos.mpr hcardpos)))).2
++    linarith only [h]
++
++end
++end OAI.Problem355.Bridge
+diff --git a/Submission/Bridge/R5Interpolation.lean b/Submission/Bridge/R5Interpolation.lean
+new file mode 100644
+index 0000000..066de11
+--- /dev/null
++++ b/Submission/Bridge/R5Interpolation.lean
+@@ -0,0 +1,149 @@
++import Mathlib
++import Submission.HeilbronnStatement
++
++/-!
++# Abstract every-large-n interpolation
++
++This file isolates the Bertrand-prime interpolation step from the concrete
++Heilbronn construction. At each sufficiently large prime `r`, the input gives
++a set of `s` points with `r^α ≤ s ≤ C r^α` and triangle area at least
++`r^10/(64 s^2)`. Choosing a prime between a least `α`th-root scale and twice
++that scale, then deleting points, gives the claimed bound for every large `n`.
++-/
++
++namespace OAI
++
++noncomputable section
++
++namespace Problem355.Bridge
++
++open Problem355
++
++private theorem pow_le_four_pow_mul {α m r n : ℕ}
++    (hm : 2 ≤ m) (hr : r ≤ 2 * m) (hn : (m - 1) ^ α ≤ n) :
++    r ^ α ≤ 4 ^ α * n := by
++  have hml : m ≤ 2 * (m - 1) := by omega
++  calc
++    r ^ α ≤ (2 * m) ^ α := Nat.pow_le_pow_left hr α
++    _ ≤ (2 * (2 * (m - 1))) ^ α := Nat.pow_le_pow_left (by omega) α
++    _ = 4 ^ α * (m - 1) ^ α := by rw [← mul_pow]; ring_nf
++    _ ≤ 4 ^ α * n := Nat.mul_le_mul_left _ hn
++
++/-- Every sufficiently large cardinality follows from a uniform per-prime
++construction. The cardinality `s` is comparable to `r^α`, and the per-prime
++area bound is equivalently `s^2 · area ≥ r^10/64`. The hypothesis `10 ≤ α`
++places the final exponent in `[-2,-1]`. -/
++theorem every_large_n_from_prime_growth
++    {α r0 : ℕ} (hα : 0 < α) (hα10 : 10 ≤ α)
++    (C : ℝ) (hC : 0 < C)
++    (hcfg : ∀ r : ℕ, r0 ≤ r → r.Prime →
++      ∃ P : Finset Point,
++        r ^ α ≤ P.card ∧ (P.card : ℝ) ≤ C * (r : ℝ) ^ α ∧
++        pointsInUnitSquare P ∧
++        triangleAreasAtLeast P
++          ((r : ℝ) ^ 10 / (64 * (P.card : ℝ) ^ 2))) :
++    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
++      ∃ Q : Finset Point, Q.card = n ∧ pointsInUnitSquare Q ∧
++        triangleAreasAtLeast Q
++          (c * Real.rpow (n : ℝ) (-2 + 10 / (α : ℝ))) := by
++  classical
++  let R : ℕ := max r0 2
++  let A : ℝ := C * (4 : ℝ) ^ α
++  let c : ℝ := 1 / (64 * A ^ 2)
++  have hαR : (0 : ℝ) < (α : ℝ) := by exact_mod_cast hα
++  have hαcast : (10 : ℝ) ≤ (α : ℝ) := by exact_mod_cast hα10
++  have hR2 : 2 ≤ R := by dsimp [R]; omega
++  have hR0 : r0 ≤ R := by dsimp [R]; omega
++  have hA : 0 < A := by
++    dsimp [A]
++    exact mul_pos hC (pow_pos (by norm_num : (0 : ℝ) < 4) _)
++  have hc : 0 < c := by
++    dsimp [c]
++    positivity
++  have hβ : (10 : ℝ) / (α : ℝ) ≤ 1 := by
++    apply (div_le_iff₀ hαR).2
++    nlinarith
++  have hexponent : -2 + (10 : ℝ) / (α : ℝ) ≤ -1 := by linarith
++  have hβpos : 0 < (10 : ℝ) / (α : ℝ) := div_pos (by norm_num) hαR
++  have hAcalc : A = C * (4 : ℝ) ^ α := rfl
++  refine ⟨c, hc, R ^ α + 1, fun n hn => ?_⟩
++  have hn1 : 1 ≤ n := by omega
++  have hex : ∃ m : ℕ, n ≤ m ^ α :=
++    ⟨n, Nat.le_self_pow (by omega) n⟩
++  obtain ⟨m, hmdef⟩ : ∃ m : ℕ, m = Nat.find hex := ⟨_, rfl⟩
++  have hm : n ≤ m ^ α := hmdef ▸ Nat.find_spec hex
++  have hmR : R < m := by
++    by_contra h
++    push Not at h
++    have hpow : m ^ α ≤ R ^ α := Nat.pow_le_pow_left h α
++    omega
++  have hmMin : (m - 1) ^ α ≤ n := by
++    have h := Nat.find_min hex (show m - 1 < Nat.find hex by omega)
++    push Not at h
++    exact h.le
++  have hm2 : 2 ≤ m := by omega
++  obtain ⟨r, hrPrime, hmr, hr2m⟩ := Nat.exists_prime_lt_and_le_two_mul m (by omega)
++  have hr0 : r0 ≤ r := by omega
++  have hnrNat : n ≤ r ^ α := by
++    calc n ≤ m ^ α := hm
++      _ ≤ r ^ α := Nat.pow_le_pow_left hmr.le α
++  have hrpow4Nat : r ^ α ≤ 4 ^ α * n := pow_le_four_pow_mul hm2 hr2m hmMin
++  obtain ⟨P, hcardLower, hcardUpper, hsquare, harea⟩ := hcfg r hr0 hrPrime
++  have hnP : n ≤ P.card := hnrNat.trans hcardLower
++  obtain ⟨Q, hQsub, hQcard⟩ := Finset.exists_subset_card_eq hnP
++  have hnR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
++  have hsPos : (0 : ℝ) < (P.card : ℝ) := by
++    exact_mod_cast (show 0 < P.card by omega)
++  have hrR : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hrPrime.pos
++  have hnrReal : (n : ℝ) ≤ (r : ℝ) ^ α := by exact_mod_cast hnrNat
++  have hrpow4Real : (r : ℝ) ^ α ≤ (4 : ℝ) ^ α * (n : ℝ) := by
++    exact_mod_cast hrpow4Nat
++  have hcardUpperN : (P.card : ℝ) ≤ A * (n : ℝ) := by
++    calc
++      (P.card : ℝ) ≤ C * (r : ℝ) ^ α := hcardUpper
++      _ ≤ C * ((4 : ℝ) ^ α * (n : ℝ)) :=
++        mul_le_mul_of_nonneg_left hrpow4Real hC.le
++      _ = A * (n : ℝ) := by rw [hAcalc]; ring
++  have hpow : Real.rpow (n : ℝ) (10 / (α : ℝ)) ≤ (r : ℝ) ^ 10 := by
++    have h1 : Real.rpow (n : ℝ) (10 / (α : ℝ)) ≤
++        Real.rpow ((r : ℝ) ^ α) (10 / (α : ℝ)) :=
++      Real.rpow_le_rpow hnR.le hnrReal (by positivity)
++    have h2 : Real.rpow ((r : ℝ) ^ α) (10 / (α : ℝ)) = (r : ℝ) ^ 10 := by
++      rw [Real.rpow_eq_pow, ← Real.rpow_natCast, ← Real.rpow_mul hrR.le,
++        mul_div_cancel₀ _ hαR.ne']
++      norm_num
++    exact h1.trans_eq h2
++  have hsplit : Real.rpow (n : ℝ) (-2 + 10 / (α : ℝ)) =
++      Real.rpow (n : ℝ) (10 / (α : ℝ)) / (n : ℝ) ^ 2 := by
++    rw [Real.rpow_eq_pow, Real.rpow_eq_pow, Real.rpow_add hnR, Real.rpow_neg hnR.le]
++    norm_num
++    ring
++  have hden : 64 * (P.card : ℝ) ^ 2 ≤ 64 * (A * (n : ℝ)) ^ 2 := by
++    have hsum : 0 ≤ (A * (n : ℝ) - (P.card : ℝ)) *
++        (A * (n : ℝ) + (P.card : ℝ)) :=
++      mul_nonneg (sub_nonneg.mpr hcardUpperN) (by positivity)
++    nlinarith
++  have hkey : c * Real.rpow (n : ℝ) (-2 + 10 / (α : ℝ)) ≤
++      (r : ℝ) ^ 10 / (64 * (P.card : ℝ) ^ 2) := by
++    rw [hsplit]
++    have hrewrite : c *
++          (Real.rpow (n : ℝ) (10 / (α : ℝ)) / (n : ℝ) ^ 2) =
++        Real.rpow (n : ℝ) (10 / (α : ℝ)) / (64 * (A * (n : ℝ)) ^ 2) := by
++      dsimp [c]
++      field_simp [ne_of_gt hA, ne_of_gt hnR]
++    calc
++      c * (Real.rpow (n : ℝ) (10 / (α : ℝ)) / (n : ℝ) ^ 2) =
++          Real.rpow (n : ℝ) (10 / (α : ℝ)) / (64 * (A * (n : ℝ)) ^ 2) := hrewrite
++      _ ≤ (r : ℝ) ^ 10 / (64 * (P.card : ℝ) ^ 2) :=
++        div_le_div₀ (by positivity) hpow (by positivity) hden
++  refine ⟨Q, hQcard, ?_, ?_⟩
++  · intro p hp
++    exact hsquare p (hQsub hp)
++  · intro p hp q hq t ht hpq hpt hqt
++    exact hkey.trans (harea p (hQsub hp) q (hQsub hq) t (hQsub ht) hpq hpt hqt)
++
++end Problem355.Bridge
++
++end
++
++end OAI
+diff --git a/Submission/Bridge/R5Law.lean b/Submission/Bridge/R5Law.lean
+new file mode 100644
+index 0000000..20e31f6
+--- /dev/null
++++ b/Submission/Bridge/R5Law.lean
+@@ -0,0 +1,265 @@
++import Submission.Bridge.Assembly
++
++open Filter
++open scoped Topology
++
++namespace OAI
++
++noncomputable section
++
++namespace Problem355.Bridge
++
++open Parameters Parameters.PrimeParameterData ParameterSampling
++
++private def r5Ct : ℝ :=
++  (128 / 7 : ℝ) * UniformFixedFiberCount.countConstant
++
++private def r5Degree : ℝ := 31620 * (heilbronnK : ℝ)
++
++private def r5TripleConstant : ℝ :=
++  4800 * r5Ct * (heilbronnK : ℝ)^2 * (r5Degree + 1)^2
++
++private def r5ErrorMajorant (x : ℝ) : ℝ :=
++  32 / x^4 + r5TripleConstant * ((Real.log x)^2 / x)
++
++private theorem tendsto_log_sq_div_x :
++    Tendsto (fun x : ℝ => (Real.log x)^2 / x) atTop (𝓝 0) := by
++  simpa [Real.rpow_ofNat] using
++    (isLittleO_log_rpow_rpow_atTop (2 : ℝ)
++      (show 0 < (1 : ℝ) by norm_num)).tendsto_div_nhds_zero
++
++private theorem r5_error_tendsto :
++    Tendsto r5ErrorMajorant atTop (𝓝 0) := by
++  have hpair : Tendsto (fun x : ℝ => 32 / x^4) atTop (𝓝 0) := by
++    simpa [div_eq_mul_inv, inv_pow] using
++      ((tendsto_inv_atTop_zero.comp tendsto_id).pow 4).const_mul (32 : ℝ)
++  have htriple : Tendsto (fun x : ℝ =>
++      r5TripleConstant * ((Real.log x)^2 / x)) atTop (𝓝 0) := by
++    simpa using tendsto_log_sq_div_x.const_mul r5TripleConstant
++  change Tendsto (fun x : ℝ =>
++    32 / x^4 + r5TripleConstant * ((Real.log x)^2 / x)) atTop (𝓝 0)
++  simpa only [add_zero] using hpair.add htriple
++
++/-- The pair and triple deletion budget for the amplified sample, uniformly in
++the choice of arithmetic parameters. -/
++private theorem r5_relative_error_lt_one
++    {r : ℕ} (hr2 : 2 ≤ r) (D : PrimeParameterData heilbronnK r)
++    (hsmall : r5ErrorMajorant (r : ℝ) < 1) :
++    4 * ((r^4 * D.sampleCard : ℕ) : ℝ) *
++        (8 * (D.M : ℝ)^6 / (D.N : ℝ)^3) +
++      8 * ((r^4 * D.sampleCard : ℕ) : ℝ)^2 *
++        (r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * D.h /
++          ((D.N : ℝ)^3 * (r : ℝ)^41)) < 1 := by
++  have hrpos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast (by omega : 0 < r)
++  have hNpos : (0 : ℝ) < (D.N : ℝ) := by exact_mod_cast D.N_pos
++  have htpos : (0 : ℝ) < (D.tau : ℝ) := by exact_mod_cast D.tau_pos
++  have hMpos : (0 : ℝ) < (D.M : ℝ) := by exact_mod_cast D.M_pos
++  have hrM : (r : ℝ) ≤ D.M := by exact_mod_cast D.r_le_M
++  have hN : (D.N : ℝ) = (D.M : ℝ)^10 := by
++    simp only [PrimeParameterData.N, Nat.cast_pow]
++  have hsampleUpper : (D.sampleCard : ℝ) ≤ (r : ℝ) * (D.M : ℝ)^15 := by
++    have hfloor := Problem355.sample_floor_le_polynomial
++      (Nat.cast_nonneg r) (Nat.cast_nonneg D.M)
++      (show (1 : ℝ) ≤ (D.tau : ℝ) by exact D.real_bounds.2.1)
++    simpa only [PrimeParameterData.sampleCard, hN] using hfloor
++  have hpairUpper :
++      4 * ((r^4 * D.sampleCard : ℕ) : ℝ) *
++        (8 * (D.M : ℝ)^6 / (D.N : ℝ)^3) ≤ 32 / (r : ℝ)^4 := by
++    rw [Nat.cast_mul, Nat.cast_pow, hN]
++    have hsc : (D.sampleCard : ℝ) ≤ (r : ℝ) * (D.M : ℝ)^15 := hsampleUpper
++    have hM9 : (r : ℝ)^9 ≤ (D.M : ℝ)^9 := pow_le_pow_left₀ (by positivity) hrM 9
++    have hprod : (r : ℝ)^5 * (r : ℝ)^4 ≤ (D.M : ℝ)^9 := by
++      rw [← pow_add]
++      norm_num at hM9 ⊢
++      exact hM9
++    have hcoef : 0 ≤ 4 * (r : ℝ)^4 *
++        (8 * (D.M : ℝ)^6 / ((D.M : ℝ)^10)^3) := by positivity
++    have hscmul := mul_le_mul_of_nonneg_left hsc hcoef
++    calc
++      4 * ((r : ℝ)^4 * (D.sampleCard : ℝ)) *
++          (8 * (D.M : ℝ)^6 / ((D.M : ℝ)^10)^3)
++        = (4 * (r : ℝ)^4 *
++            (8 * (D.M : ℝ)^6 / ((D.M : ℝ)^10)^3)) * (D.sampleCard : ℝ) := by ring
++      _ ≤ (4 * (r : ℝ)^4 *
++            (8 * (D.M : ℝ)^6 / ((D.M : ℝ)^10)^3)) *
++            ((r : ℝ) * (D.M : ℝ)^15) := hscmul
++      _ = 4 * (r : ℝ)^4 * ((r : ℝ) * (D.M : ℝ)^15) *
++            (8 * (D.M : ℝ)^6 / ((D.M : ℝ)^10)^3) := by ring
++      _ = 32 * (r : ℝ)^5 / (D.M : ℝ)^9 := by
++        have hMp : (D.M : ℝ) ≠ 0 := ne_of_gt hMpos
++        field_simp
++        ; ring
++      _ ≤ 32 / (r : ℝ)^4 := by
++        rw [div_le_div_iff₀ (pow_pos hMpos 9) (pow_pos hrpos 4)]
++        have hmul := mul_le_mul_of_nonneg_left hprod (by norm_num : (0 : ℝ) ≤ 32)
++        nlinarith [hmul]
++  have hsampleSquare :
++      (D.sampleCard : ℝ)^2 * (D.tau : ℝ) ≤
++        (r : ℝ)^2 * (D.N : ℝ)^3 := by
++    simpa only [PrimeParameterData.sampleCard] using
++      Problem355.sample_floor_square_bound (Nat.cast_nonneg r)
++        (Nat.cast_nonneg D.N) (Nat.cast_pos.mpr D.tau_pos)
++  have hmodulus : (D.h : ℝ) ≤
++      (600 * (heilbronnK : ℝ)^2) * (D.tau : ℝ) * (r : ℝ)^30 :=
++    D.modulus_degree_thirty
++  have htripleBase := Problem355.triple_error_le_log_majorant
++    hrpos hNpos htpos (Nat.cast_nonneg D.h)
++    (sq_nonneg (Real.log (2 * (D.N : ℝ)))) hsampleSquare hmodulus
++  have hsampleNonneg : (0 : ℝ) ≤ (D.sampleCard : ℝ) := Nat.cast_nonneg _
++  have hr8nonneg : (0 : ℝ) ≤ (r : ℝ)^8 := by positivity
++  have hCt : 0 ≤ r5Ct := by
++    dsimp [r5Ct]
++    exact mul_nonneg (by norm_num) UniformFixedFiberCount.countConstant_nonneg
++  have htripleUpper :
++      8 * ((r^4 * D.sampleCard : ℕ) : ℝ)^2 *
++        (r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++          ((D.N : ℝ)^3 * (r : ℝ)^41)) ≤
++      4800 * r5Ct * (heilbronnK : ℝ)^2 *
++        (Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ) := by
++    rw [Nat.cast_mul, Nat.cast_pow]
++    have hscale :
++        8 * ((r : ℝ)^4 * (D.sampleCard : ℝ))^2 *
++          (r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++            ((D.N : ℝ)^3 * (r : ℝ)^41)) =
++        (8 * r5Ct * (r : ℝ)^8) *
++          ((D.sampleCard : ℝ)^2 * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++            ((D.N : ℝ)^3 * (r : ℝ)^41)) := by ring
++    rw [hscale]
++    calc
++      (8 * r5Ct * (r : ℝ)^8) *
++          ((D.sampleCard : ℝ)^2 * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++            ((D.N : ℝ)^3 * (r : ℝ)^41))
++        ≤ (8 * r5Ct * (r : ℝ)^8) *
++            (600 * (heilbronnK : ℝ)^2 *
++              (Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ)^9) := by
++          apply mul_le_mul_of_nonneg_left _
++            (mul_nonneg (mul_nonneg (by norm_num) hCt) hr8nonneg)
++          simpa [mul_comm, mul_left_comm, mul_assoc] using htripleBase
++      _ = 4800 * r5Ct * (heilbronnK : ℝ)^2 *
++          (Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ) := by
++        have hrne : (r : ℝ) ≠ 0 := ne_of_gt hrpos
++        field_simp
++        ; ring
++  have hNge : (1 : ℝ) ≤ (D.N : ℝ) := by
++    exact_mod_cast (Nat.succ_le_of_lt D.N_pos)
++  have hrpoly :
++      (D.N : ℝ) ≤ Real.rpow (r : ℝ) r5Degree := by
++    have hn := D.box_polynomial
++    have hcast : (D.N : ℝ) ≤ (r : ℝ)^(31620 * heilbronnK) := by
++      exact_mod_cast hn
++    have heq : (r : ℝ)^(31620 * heilbronnK) =
++        Real.rpow (r : ℝ) r5Degree := by
++      rw [show r5Degree = (31620 * heilbronnK : ℕ) by
++        simp [r5Degree, Nat.cast_mul]]
++      exact (Real.rpow_natCast _ _).symm
++    exact hcast.trans_eq heq
++  have hlog := Problem355.log_two_mul_le_of_polynomial_bound
++    (show (2 : ℝ) ≤ (r : ℝ) by exact_mod_cast hr2) hNge hrpoly
++  have hlog0 : 0 ≤ Real.log (2 * (D.N : ℝ)) :=
++    Real.log_nonneg (by linarith)
++  have hrlog0 : 0 ≤ Real.log (r : ℝ) :=
++    Real.log_nonneg (by exact_mod_cast (show 1 ≤ r by omega))
++  have hdegree0 : 0 ≤ r5Degree + 1 := by
++    dsimp [r5Degree]
++    positivity
++  have hlogsquare :
++      (Real.log (2 * (D.N : ℝ)))^2 ≤
++        (r5Degree + 1)^2 * (Real.log (r : ℝ))^2 := by
++    nlinarith [mul_nonneg (sub_nonneg.mpr hlog)
++      (add_nonneg hlog0 (hlog0.trans hlog))]
++  have hlogdiv :
++      (Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ) ≤
++        (r5Degree + 1)^2 * (Real.log (r : ℝ))^2 / (r : ℝ) :=
++    div_le_div_of_nonneg_right hlogsquare (le_of_lt hrpos)
++  have htripleBound' := mul_le_mul_of_nonneg_left hlogdiv
++    (show 0 ≤ 4800 * r5Ct * (heilbronnK : ℝ)^2 by positivity)
++  have hsum :
++      4 * ((r^4 * D.sampleCard : ℕ) : ℝ) *
++          (8 * (D.M : ℝ)^6 / (D.N : ℝ)^3) +
++        8 * ((r^4 * D.sampleCard : ℕ) : ℝ)^2 *
++          (r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++            ((D.N : ℝ)^3 * (r : ℝ)^41)) ≤ r5ErrorMajorant (r : ℝ) := by
++    change
++      (4 * ((r^4 * D.sampleCard : ℕ) : ℝ) *
++          (8 * (D.M : ℝ)^6 / (D.N : ℝ)^3) +
++        8 * ((r^4 * D.sampleCard : ℕ) : ℝ)^2 *
++          (r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * (D.h : ℝ) /
++            ((D.N : ℝ)^3 * (r : ℝ)^41))) ≤
++        (32 / (r : ℝ)^4 + r5TripleConstant *
++          ((Real.log (r : ℝ))^2 / (r : ℝ)))
++    calc
++      _ ≤ 32 / (r : ℝ)^4 +
++          4800 * r5Ct * (heilbronnK : ℝ)^2 *
++            (Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ) :=
++        add_le_add hpairUpper htripleUpper
++      _ ≤ 32 / (r : ℝ)^4 +
++          4800 * r5Ct * (heilbronnK : ℝ)^2 *
++            (r5Degree + 1)^2 * (Real.log (r : ℝ))^2 / (r : ℝ) := by
++        calc
++          _ = 32 / (r : ℝ)^4 +
++              (4800 * r5Ct * (heilbronnK : ℝ)^2) *
++                ((Real.log (2 * (D.N : ℝ)))^2 / (r : ℝ)) := by ring
++          _ ≤ 32 / (r : ℝ)^4 +
++              (4800 * r5Ct * (heilbronnK : ℝ)^2) *
++                ((r5Degree + 1)^2 * (Real.log (r : ℝ))^2 / (r : ℝ)) :=
++            add_le_add (le_refl _) htripleBound'
++          _ = _ := by ring
++      _ = _ := by
++        simp [r5TripleConstant, r5Degree]
++        ring
++  exact lt_of_le_of_lt hsum hsmall
++
++/-- For every sufficiently large prime, the actual point law from the
++accepted assembly yields an amplified `r^4 * sampleCard` configuration. -/
++theorem r5_config_eventually :
++    ∃ R : ℕ, ∀ r : ℕ, R ≤ r → r.Prime →
++      ∀ D : PrimeParameterData heilbronnK r,
++        ∃ P : Finset Point,
++          P.card = r^4 * D.sampleCard ∧ pointsInUnitSquare P ∧
++            triangleAreasAtLeast P (D.tau / (16 * (D.N : ℝ)^3)) := by
++  have herr : Tendsto r5ErrorMajorant atTop (𝓝 0) := r5_error_tendsto
++  have hsmall : ∀ᶠ x : ℝ in atTop, r5ErrorMajorant x < 1 :=
++    herr.eventually_lt_const (by norm_num : (0 : ℝ) < 1)
++  obtain ⟨A, hA⟩ := Filter.eventually_atTop.1 hsmall
++  obtain ⟨R0, hR0⟩ := exists_nat_gt A
++  refine ⟨max R0 2, ?_⟩
++  intro r hr hprime D
++  have hrR0 : R0 ≤ r := (le_max_left R0 2).trans hr
++  have hr2 : 2 ≤ r := (le_max_right R0 2).trans hr
++  have hsmallr : r5ErrorMajorant (r : ℝ) < 1 := by
++    apply hA
++    have hAreal : A < (R0 : ℝ) := hR0
++    have hR0r : (R0 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hrR0
++    exact hAreal.le.trans hR0r
++  obtain ⟨L, hpair, htriple⟩ := point_law_at_prime r hprime D
++  let s : ℕ := r^4 * D.sampleCard
++  have hs : 0 < s := by
++    dsimp [s]
++    have hrpos : 0 < r := hprime.pos
++    have hsc : r ≤ D.sampleCard := r_le_sampleCard D
++    exact Nat.mul_pos (Nat.pow_pos hrpos) (lt_of_lt_of_le hrpos hsc)
++  let p : ℝ := 8 * (D.M : ℝ)^6 / (D.N : ℝ)^3
++  let q : ℝ := r5Ct * (Real.log (2 * (D.N : ℝ)))^2 * D.h /
++    ((D.N : ℝ)^3 * (r : ℝ)^41)
++  have hp : 0 ≤ p := by dsimp [p]; positivity
++  have hq : 0 ≤ q := by
++    dsimp [q]
++    have hCt : 0 ≤ r5Ct := by
++      dsimp [r5Ct]
++      exact mul_nonneg (by norm_num) UniformFixedFiberCount.countConstant_nonneg
++    positivity
++  have hbudgetRelative : 4 * (s : ℝ) * p + 8 * (s : ℝ)^2 * q < 1 := by
++    simpa [s, p, q] using r5_relative_error_lt_one hr2 D hsmallr
++  have hbudget := FinalSampling.deletion_margin hs hp hq hbudgetRelative
++  obtain ⟨P, hcard, hsquare, harea⟩ :=
++    SharedGeometricAlteration.exists_configuration (2 * s) s (by omega)
++      (D.tau / (16 * (D.N : ℝ)^3)) p q L.rho L.mu L.point
++      L.rho_nonneg L.rho_sum L.mu_nonneg L.mu_sum L.in_square
++      hpair htriple hbudget
++  exact ⟨P, by simpa [s] using hcard, hsquare, harea⟩
++
++end Problem355.Bridge
++
++end
++
++end OAI
+diff --git a/Submission/Bridge/R5Scale.lean b/Submission/Bridge/R5Scale.lean
+new file mode 100644
+index 0000000..743a881
+--- /dev/null
++++ b/Submission/Bridge/R5Scale.lean
+@@ -0,0 +1,54 @@
++import Submission.Bridge.Assembly
++
++namespace OAI.Problem355.Bridge
++open Parameters Parameters.PrimeParameterData
++noncomputable section
++
++/-- Integer amplification of the accepted sample cardinality. -/
++theorem r5_size {k r : ℕ} (D : PrimeParameterData k r) :
++    r ^ (k * 45435 + 20) ≤ r ^ 4 * D.sampleCard ∧
++    ((r ^ 4 * D.sampleCard : ℕ) : ℝ) ≤
++      Real.sqrt (cubeTauConst k) * (r : ℝ) ^ (k * 45435 + 20) := by
++  have h1 : (1 : ℝ) ≤ Real.sqrt 2 := by
++    rw [Real.le_sqrt (by norm_num) (by norm_num)]
++    norm_num
++  have hcard : r ^ (k * 45435 + 16) ≤ D.sampleCard := by
++    have hl := sampleCard_gt D
++    have hm : (r : ℝ) ^ (k * 45435 + 16) ≤
++        Real.sqrt 2 * (r : ℝ) ^ (k * 45435 + 16) :=
++      le_mul_of_one_le_left (by positivity) h1
++    have hn : ((r ^ (k * 45435 + 16) : ℕ) : ℝ) < ((D.sampleCard + 1 : ℕ) : ℝ) := by
++      rw [Nat.cast_pow, Nat.cast_add, Nat.cast_one]
++      linarith
++    exact Nat.le_of_lt_succ (by exact_mod_cast hn)
++  rw [show k * 45435 + 20 = 4 + (k * 45435 + 16) by omega, pow_add]
++  refine ⟨Nat.mul_le_mul_left _ hcard, ?_⟩
++  rw [Nat.cast_mul, Nat.cast_pow, pow_add]
++  calc
++    _ ≤ (r : ℝ) ^ 4 * (Real.sqrt (cubeTauConst k) * (r : ℝ) ^ (k * 45435 + 16)) :=
++      mul_le_mul_of_nonneg_left (sampleCard_le_tight D) (by positivity)
++    _ = _ := by ring
++
++/-- Pointwise scaled area with the floor still present in the sample size. -/
++theorem r5_area {k r : ℕ} (D : PrimeParameterData k r) (hr : 2 ≤ r)
++    {a : ℝ} (ha : (D.tau : ℝ) / (16 * (D.N : ℝ) ^ 3) ≤ a) :
++    (r : ℝ)^10 / 64 ≤ ((r^4 * D.sampleCard : ℕ) : ℝ)^2 * a := by
++  have hN : (0 : ℝ) < D.N := by exact_mod_cast D.N_pos
++  have ht : (0 : ℝ) < D.tau := by exact_mod_cast D.tau_pos
++  obtain ⟨_, _, htaule, _, _⟩ := D.real_bounds
++  have hc : (1 : ℝ) ≤ (D.N : ℝ)^3 / D.tau :=
++    (le_div_iff₀ ht).2 (by simpa using htaule)
++  have hs : (1 : ℝ) ≤ Real.sqrt ((D.N : ℝ)^3 / D.tau) := by
++    simpa using Real.sqrt_le_sqrt hc
++  have htwo : (2 : ℝ) ≤ (r : ℝ) * Real.sqrt ((D.N : ℝ)^3 / D.tau) :=
++    (by exact_mod_cast hr : (2 : ℝ) ≤ r).trans
++      (le_mul_of_one_le_right (by positivity) hs)
++  have hfloor : (r : ℝ) * Real.sqrt ((D.N : ℝ)^3 / D.tau) / 2 ≤ D.sampleCard :=
++    sample_half_le_nat_floor htwo
++  have hold := sample_size_scaled_area (Nat.cast_nonneg r) hN ht hfloor ha
++  have h := mul_le_mul_of_nonneg_left hold (by positivity : 0 ≤ (r : ℝ)^8)
++  rw [Nat.cast_mul, Nat.cast_pow]
++  nlinarith only [h]
++
++end
++end OAI.Problem355.Bridge

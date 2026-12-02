@@ -108,3 +108,6 @@ jobs:
         run: |
           python3 check.py > "$RUNNER_TEMP/subset-sum-logarithmic-layers.txt"
           cmp replay.txt "$RUNNER_TEMP/subset-sum-logarithmic-layers.txt"
+      - name: Verify the pinned Heilbronn R5 release packet
+        working-directory: results/heilbronn-r5-sampling-exponent
+        run: sha256sum -c SHA256SUMS
