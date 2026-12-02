@@ -103,3 +103,8 @@ jobs:
       - name: Replay the dyadic matroid prophet certificate
         working-directory: results/matroid-prophet-dyadic
         run: test "$(python3 check.py)" = "1.026356450467210572721847979E-9"
+      - name: Replay the logarithmic-layer Subset Sum estimates
+        working-directory: results/subset-sum-logarithmic-layers
+        run: |
+          python3 check.py > "$RUNNER_TEMP/subset-sum-logarithmic-layers.txt"
+          cmp replay.txt "$RUNNER_TEMP/subset-sum-logarithmic-layers.txt"

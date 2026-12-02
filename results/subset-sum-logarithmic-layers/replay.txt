@@ -1,0 +1,6 @@
+m=10^360, k=60: three errors < (3/16)^k/32; beyond prior square-root range
+m=10^600, k=135: three errors < (3/16)^k/32; beyond prior square-root range
+m=10^1200, k=270: three errors < (3/16)^k/32; beyond prior square-root range
+actual merged fibers, m=14, t=7, k=2: Q=2637581/3408804
+actual merged fibers, m=14, t=7, k=3: Q=1523113/1735965
+actual merged fibers, m=14, t=7, k=4: Q=503917/526050

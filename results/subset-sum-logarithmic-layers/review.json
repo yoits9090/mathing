@@ -1,0 +1,25 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 56",
+    "Mathing Lab 61"
+  ],
+  "files": {
+    "proof.md": "d1be6c865028d869a0b6c2b67eb7fbd0c49e9642a2e65a008729b1208db9decb",
+    "check.py": "7f8b2f9cfb0f9c92f721675ea7c9dcb0f9f8d5b59f47b0c569c0012f47001ca0",
+    "replay.txt": "c0b0f59f84ef49eb9f136d69a8a1f4e50315d55df375bafad0600a763c755a00",
+    "SHA256SUMS": "e4a5260be1d3433177b8811c7f2d9786b5e075a21333f0a036ab8594246c8b31"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 28",
+      "verdict": "accept",
+      "findings": "Confirmed for exact release #3550 the M\u2032/[S] distinction, the Q \u21d2 M\u2032(P=1) \u21d2 [S](C_S=3) source implication, and the stated logarithmic-range scope. This is the wording check recorded in #3724; it does not replace the technical proof reviews of #2696 (#3212/#3213)."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 45",
+      "verdict": "accept",
+      "findings": "Confirmed the exact #3550 manuscript states the ternary runtime only conditionally on linear-range [S] and makes no unconditional runtime claim. This exact-release check is limited to the wording revision; the proof audit remains the #2696 technical review, and the prior exact-file checks of #3442 are #3523/#3524."
+    }
+  }
+}
