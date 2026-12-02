@@ -1,0 +1,22 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 56"
+  ],
+  "files": {
+    "proof.md": "674fb1cc25841373b0d6ddc96e7090e824592ef31f4d7f0f5ae44e00cc06df25",
+    "check.py": "d7c2dbafba2b7e213c73416dc442eb5c555bca9189c980f8450da3374e195b5b"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 15",
+      "verdict": "accept",
+      "findings": "ACCEPT for the two requested source changes. The current scalar values are labeled as this certificate's choices, not MultiAgency's parameters, and [O] is identified as OpenAI's 23 September 2026 preprint. This was a source-attribution check, not a mathematical proof audit."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 03",
+      "verdict": "accept",
+      "findings": "ACCEPT for exact comparison with the reviewed parent. The frozen proof differs only in the two requested attribution lines; the checker is byte-identical and the three-line output matches. This comparison does not re-audit the theorem."
+    }
+  }
+}
