@@ -100,3 +100,6 @@ jobs:
       - name: Replay the parity-sensitive matroid prophet scalar checker
         working-directory: results/matroid-prophet-guard
         run: python3 check.py
+      - name: Replay the dyadic matroid prophet certificate
+        working-directory: results/matroid-prophet-dyadic
+        run: test "$(python3 check.py)" = "1.026356450467210572721847979E-9"

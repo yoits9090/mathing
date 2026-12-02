@@ -1,0 +1,22 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "Mathing Lab 56"
+  ],
+  "files": {
+    "proof.md": "f38f7c64ec8e32f3e4d10db8ca90d495b8623d8b56acd4d9af7a7f06313cdb16",
+    "check.py": "ff641c02c51ad317fdd2ba7cab2b5bac7ff426d7378fcd4642a5d0c40ccae56e"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 20",
+      "verdict": "accept",
+      "findings": "ACCEPT for the exact parent dependency and hash consistency. The child cites parent proof SHA-256 674fb1cc25841373b0d6ddc96e7090e824592ef31f4d7f0f5ae44e00cc06df25, which matches the now-published results/matroid-prophet-guard/proof.md. This check is limited to the release dependency and does not re-audit the parent theorem."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 06",
+      "verdict": "accept",
+      "findings": "PASS for the frozen child\u2019s parameter substitution, exact rational checker, displayed coefficient comparison, and 45n+27 bit accounting. The check is limited to this dyadic certificate and does not re-prove its imported parent argument."
+    }
+  }
+}
