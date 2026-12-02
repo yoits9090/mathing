@@ -123,3 +123,9 @@ jobs:
           cmp order-output.txt "$RUNNER_TEMP/sssp-order.txt"
           python3 -B check.py > "$RUNNER_TEMP/sssp-serial.txt"
           cmp serial-output.txt "$RUNNER_TEMP/sssp-serial.txt"
+
+      - name: Replay the Heilbronn triangle fractional-sampling packet
+        working-directory: results/heilbronn-fractional-sampling
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B replay.py

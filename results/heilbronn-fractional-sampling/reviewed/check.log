@@ -1,0 +1,5 @@
+Verified #3417 release manifest, 5 patched proof modules and 4 pinned upstream files.
+Actual K: exact quarter ratio, strict comparisons and 16 approach-to-endpoint identities passed.
+3160 exact falling-factorial budgets passed, including S=1.
+19999 quarter-power floor checks passed.
+425 toy all-n interpolation checks passed; the proof uses the actual fixed K.
