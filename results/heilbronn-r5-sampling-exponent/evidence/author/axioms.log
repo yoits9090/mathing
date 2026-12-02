@@ -1,0 +1,7 @@
+Race.bound : BigOSpeedrun.HeilbronnTriangle.Bound
+  (2 /
+    12595592531665623866027733375355367421223861997592773009377338033421282701647170146551067667183576710836454033244575180212798441722405442232178595419663181841141671919704389172371826346602976485936159920341724819624245816071337514089091)
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Problem355.Bridge.r5_config_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Problem355.Bridge.r5_every_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Problem355.Bridge.every_large_n_from_prime_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
