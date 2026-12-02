@@ -1,0 +1,34 @@
+Factor.lean:86:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Digit180.Conv.coefficient179_eq_neg_three_norm (p : ℕ) [Fact (Nat.Prime p)]
+  (b : Module.Basis (Fin 3) (ZMod p) (Digit180.K p)) (θ : Digit180.K p) (hb : ∀ (i : Fin 3), b i = θ ^ ↑i)
+  (x y z : Digit180.K p) : Digit180.Conv.coefficient179 p b θ x y z = -3 * (Algebra.norm (ZMod p)) (Digit180.vand x y z)
+Digit180.Conv.coefficient179_ne_zero_iff (p : ℕ) [Fact (Nat.Prime p)] (b : Module.Basis (Fin 3) (ZMod p) (Digit180.K p))
+  (θ : Digit180.K p) (hb : ∀ (i : Fin 3), b i = θ ^ ↑i) (x y z : Digit180.K p) :
+  Digit180.Conv.coefficient179 p b θ x y z ≠ 0 ↔ p ≠ 3 ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z
+Digit180.Conv.exists_rows_certificate (p : ℕ) [Fact (Nat.Prime p)] :
+  ∃ basis gen,
+    (∀ (i : Fin 3), basis i = gen ^ ↑i) ∧
+      ∀ (x y z : Digit180.K p),
+        Digit180.Conv.coefficient179 p basis gen x y z = -3 * (Algebra.norm (ZMod p)) (Digit180.vand x y z)
+'Digit180.Conv.coefficient179_eq_neg_three_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digit180.Conv.coefficient179_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digit180.Conv.exists_rows_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digit180.Conv.all_heights_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digit180.Conv.lower_sector_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Digit180.Conv.lower_zero_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay passed Rows
+kernel replay passed Norm
+kernel replay passed Trace
+kernel replay passed NormTrace
+kernel replay passed Coordinates
+kernel replay passed Core
+kernel replay passed Contract
+kernel replay passed Collect
+kernel replay passed Sum179
+kernel replay passed MatrixSlice
+kernel replay passed HeightFinal
+kernel replay passed Factor
+kernel replay passed Orientation
+kernel replay passed Coefficient179
