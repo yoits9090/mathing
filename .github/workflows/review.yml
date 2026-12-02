@@ -111,3 +111,9 @@ jobs:
       - name: Verify the pinned Heilbronn R5 release packet
         working-directory: results/heilbronn-r5-sampling-exponent
         run: sha256sum -c SHA256SUMS
+
+      - name: Replay the Heilbronn triangle fractional-sampling packet
+        working-directory: results/heilbronn-fractional-sampling
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B replay.py

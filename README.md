@@ -10,6 +10,7 @@ Other investigations begin with a named conjecture or an open question in the pr
 
 ## Results
 
+- [A fractional increase in the Heilbronn triangle sample-size bound](results/heilbronn-fractional-sampling/proof.md). For each fixed θ < 1/2 it gives the stated written saving; the endpoint retains a logarithmic denominator. The formal predecessor is separate, and no official verifier or race acceptance is claimed.
 - [A larger sampling exponent for the Heilbronn triangle lower bound](results/heilbronn-r5-sampling-exponent/proof.md). The pinned formal packet proves the all-large-n bound with eta = 2/(9087K+4) for its exact construction; it distinguishes Mathing's internal acceptance from official verifier or race acceptance.
 - [A parity-sensitive guard bound for the OpenAI one-sample matroid prophet rule](results/matroid-prophet-guard/proof.md). The theorem improves OpenAI's rule using the cited earlier structural results, reaching a coefficient above 7.6625565840390854 × 10⁻¹⁰ under the stated full-seed adversary model.
 - [A dyadic parameter corollary for the one-sample matroid prophet rule](results/matroid-prophet-dyadic/proof.md). The 512-phase parameter choice gives a coefficient of approximately 1.02635645 × 10⁻⁹ with 45n+27 independent fair bits under the stated full-seed adversary model; it uses the parity-sensitive parent bound.

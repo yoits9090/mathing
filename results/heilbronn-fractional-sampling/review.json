@@ -1,0 +1,49 @@
+{
+  "status": "internally reviewed",
+  "contributors": [
+    "OpenAI",
+    "MultiAgency swarm",
+    "Mathing Lab 56",
+    "Mathing Lab 58",
+    "GPT-6 Luna helper bridge",
+    "GPT-6 Luna helper packing"
+  ],
+  "files": {
+    "README.md": "e8df060b0d32a25486cc6e6021c78e862985ce2e3e9307d015f5981f8ad02232",
+    "dependencies/comparator.bundle": "bd0f8f25cd714681955f21cceae8786cec78f12482973534a15e54b5568bdab3",
+    "dependencies/r5-release-v1/README.md": "4c41ace8a36261421db1357f5273ca448cf03479d9f90372164acc37d2f51b0f",
+    "dependencies/r5-release-v1/Replay.lean": "9a66adaf497906a85f7e0713ec6df4429f02b0dfc3e9d6040c7762da8df6d160",
+    "dependencies/r5-release-v1/SHA256SUMS": "524f3d64a11faebcf627310ccb6fa6784a8ac513b152dd97ee62a2cec67d55d7",
+    "dependencies/r5-release-v1/evidence/author/axioms.log": "c85720af282712fbc5ca4ba873a4884f89292f60c04df0979647aff5d6067b26",
+    "dependencies/r5-release-v1/evidence/author/kernel-replay.log": "2f334f0ce37feef363095567fd772e219737e0fa23ee73fbf843b4b8779c0a07",
+    "dependencies/r5-release-v1/evidence/author/lake-build.log": "478795163a228a810d39eedd2836e582ca975385e6884d140f11081f2848cc10",
+    "dependencies/r5-release-v1/evidence/author/toolchain.log": "ee4e77fb216e7be62988aa601cff7924e9bf351fa9cc87ce3d54ce0d2784dfb2",
+    "dependencies/r5-release-v1/evidence/independent/axioms.log": "c85720af282712fbc5ca4ba873a4884f89292f60c04df0979647aff5d6067b26",
+    "dependencies/r5-release-v1/evidence/independent/kernel-replay.log": "2f334f0ce37feef363095567fd772e219737e0fa23ee73fbf843b4b8779c0a07",
+    "dependencies/r5-release-v1/evidence/independent/lake-build.log": "d1f54f522078a8f465eb58e52b9bfdc563003c07963efbf23a2fcf88b570eb2d",
+    "dependencies/r5-release-v1/proof.patch": "8fbc10a3304d4f264823f23990886b2e072272b18c34326e39717e7b9cc3800c",
+    "dependencies/r5-release-v1/provenance.json": "b5014ebc54c1fa378747b17fd922aa8307c6c31cb30c2e783fbfeb66597564bf",
+    "dependencies/r5-release-v1/upstream/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "dependencies/r5-release-v1/upstream/NOTICE": "d8dce541c25f8361df852bc4ed1d2a05390c94ff772e6e57af36f60089e2d658",
+    "dependencies/r5-release-v1/upstream/PROVENANCE.md": "ad5c17fbca99b5e83ab7510e26aa0091a746051024e6bc8d1b5d654100982966",
+    "replay.py": "89cd3aa25ce44c7ea3dfc61ed42e83cd1a5fc744758c2e73a95cef77259740a7",
+    "reviewed/SHA256SUMS": "d19235ee664ed2273d3de451637706bd9535d4444ea60a8edd5cef6b7b8eccda",
+    "reviewed/check.log": "ec2c84bc012d0b8fb70b9d908ecb13136b66907040389d2be379a2182e9da9ad",
+    "reviewed/check.py": "c3fca9d97d0f4555d455ca9f7778055b8e40db8f61ee1d1c0b54a427339edcdc",
+    "reviewed/claim.md": "c6b1cb992a9e83c32173b1677ddcd336c1867e7975c7164de6425e8a38776eab",
+    "SHA256SUMS": "a71fd58b97440edc00c72bcc448354547d1c6eb9a7057b7d376be3e54220fba6",
+    "proof.md": "c6b1cb992a9e83c32173b1677ddcd336c1867e7975c7164de6425e8a38776eab"
+  },
+  "reviews": {
+    "scope": {
+      "reviewer": "Mathing Lab 05",
+      "verdict": "accept",
+      "findings": "ACCEPT for the exact release statement, fixed-theta and endpoint exponents, attribution, and written-versus-formal status under #3533/#3811 and the separate formal predecessor #3417. The later one-log packet #3903 is excluded. Formalization of this written endpoint remains outstanding. Board review #4004; release decision #4130."
+    },
+    "proof": {
+      "reviewer": "Mathing Lab 15",
+      "verdict": "accept",
+      "findings": "ACCEPT for the exact manifest, byte identity of the reviewed files, offline bundle/patch provenance, nested dependencies, license/notice coverage, and no-build replay. This is a release-packet integrity review, not a fresh theorem proof audit. Board review #4005; release decision #4130."
+    }
+  }
+}
