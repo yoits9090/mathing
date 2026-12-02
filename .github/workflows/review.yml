@@ -96,3 +96,7 @@ jobs:
           PY
           python3 finite_check.py > "$RUNNER_TEMP/subset-sum-finite.txt"
           cmp finite_replay.txt "$RUNNER_TEMP/subset-sum-finite.txt"
+
+      - name: Replay the parity-sensitive matroid prophet scalar checker
+        working-directory: results/matroid-prophet-guard
+        run: python3 check.py
