@@ -1,0 +1,3 @@
+t=5, h=24, i=10, d=4: 47 visits; 3h/2 = 36
+all starts and first-success offsets verified for odd t=5..63
+success threshold L/3; Chernoff exponent L/36; scans at least hL/2

@@ -1,0 +1,12 @@
+adjacent vertices 2 patterns 4 orders per pattern 30
+adjacent vertices 3 patterns 8 orders per pattern 630
+16384 density12 False global-shuffle-0 combs 160 repeat scans per pass 28921 upper resets {}
+seed 0 favorable 626 of 640 ideal means (favorable, scans per pass) 620 28920
+16384 density12 False global-shuffle-1 combs 160 repeat scans per pass 29103 upper resets {}
+seed 1 favorable 627 of 640 ideal means (favorable, scans per pass) 620 28920
+16384 density12 False global-shuffle-2859 combs 160 repeat scans per pass 28801 upper resets {}
+seed 2859 favorable 618 of 640 ideal means (favorable, scans per pass) 620 28920
+98304 density12 True global-shuffle-2859 combs 40 repeat scans per pass 7127 upper resets {}
+seed 2859 favorable 155 of 160 ideal means (favorable, scans per pass) 155 7230
+98304 density12 False global-shuffle-2859 combs 960 repeat scans per pass 172883 upper resets {2: 1}
+seed 2859 favorable 3716 of 3840 ideal means (favorable, scans per pass) 3720 173520
