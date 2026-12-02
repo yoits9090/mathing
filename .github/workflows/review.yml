@@ -111,6 +111,18 @@ jobs:
       - name: Verify the pinned Heilbronn R5 release packet
         working-directory: results/heilbronn-r5-sampling-exponent
         run: sha256sum -c SHA256SUMS
+      - name: Replay the pinned serial-shuffle SSSP packet
+        working-directory: results/sssp-serial-comb-shuffle
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B check_tail.py > "$RUNNER_TEMP/sssp-tail.txt"
+          cmp tail-output.txt "$RUNNER_TEMP/sssp-tail.txt"
+          python3 -B verify_shuffle.py > "$RUNNER_TEMP/sssp-shuffle.txt"
+          cmp output.txt "$RUNNER_TEMP/sssp-shuffle.txt"
+          python3 -B check_order.py > "$RUNNER_TEMP/sssp-order.txt"
+          cmp order-output.txt "$RUNNER_TEMP/sssp-order.txt"
+          python3 -B check.py > "$RUNNER_TEMP/sssp-serial.txt"
+          cmp serial-output.txt "$RUNNER_TEMP/sssp-serial.txt"
 
       - name: Replay the Heilbronn triangle fractional-sampling packet
         working-directory: results/heilbronn-fractional-sampling

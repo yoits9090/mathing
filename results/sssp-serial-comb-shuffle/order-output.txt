@@ -1,0 +1,12 @@
+16384 density12 False TEO combs 160 repeat scans per pass 31360 upper resets {}
+16384 density12 False TOE combs 160 repeat scans per pass 3200 upper resets {}
+16384 density12 False ETO combs 160 repeat scans per pass 3200 upper resets {}
+16384 density12 False EOT combs 160 repeat scans per pass 31360 upper resets {}
+16384 density12 False OTE combs 160 repeat scans per pass 31360 upper resets {}
+16384 density12 False OET combs 160 repeat scans per pass 3200 upper resets {}
+16384 density12 False alternating combs 160 repeat scans per pass 30400 upper resets {}
+16384 density12 False last-good combs 160 repeat scans per pass 3520 upper resets {}
+16384 density12 False reverse-input combs 160 repeat scans per pass 3200 upper resets {}
+98304 density12 True TEO combs 40 repeat scans per pass 7840 upper resets {}
+98304 density12 True reverse-input combs 40 repeat scans per pass 800 upper resets {}
+98304 density12 False reverse-input combs 960 repeat scans per pass 19200 upper resets {2: 1}

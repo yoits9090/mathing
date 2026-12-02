@@ -1,0 +1,3 @@
+m,n,N 16384 12544 32768 t,k,level 5 3 3 copies/block 20 block edges 2043 pad slots 126 complete blocks 8 remaining edges 40 base repeat scans 31360 parent repeat scans 31360 upper resets {}
+m,n,N 98304 75264 196608 t,k,level 5 3 4 copies/block 20 block edges 2043 pad slots 126 complete blocks 48 remaining edges 240 base repeat scans 188160 parent repeat scans 188160 upper resets {2: 1}
+m,n,N 98304 8192 196608 t,k,level 5 3 4 copies/block 20 block edges 2043 pad slots 126 complete blocks 2 remaining edges 94218 base repeat scans 7840 parent repeat scans 7840 upper resets {}
